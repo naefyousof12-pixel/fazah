@@ -27,7 +27,7 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at top,#280911 
 .icon-btn{background:var(--panel2);border:1px solid rgba(255,42,75,.4);color:#fff;border-radius:12px;padding:7px 11px;font:800 .9rem system-ui;cursor:pointer;transition:.12s}
 .icon-btn:active{transform:scale(.94)}
 
-/* شاشة البداية الكلاسيكية + تاج الأدمن */
+/* شاشة البداية */
 .hero-box{margin:auto;width:100%;max-width:420px;background:linear-gradient(180deg,rgba(34,11,18,.95),rgba(14,4,7,.98));border:2px solid var(--red);border-radius:24px;padding:24px 18px;text-align:center;box-shadow:0 0 40px rgba(220,38,38,.35)}
 .game-logo{font-size:3rem;font-weight:900;margin:0;background:linear-gradient(180deg,#fff 10%,#ff2a4b 55%,#7f1d1d 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 12px rgba(220,38,38,.7))}
 .tagline{color:var(--muted);font-size:.9rem;margin:4px 0 18px}
@@ -71,12 +71,13 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at top,#280911 
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
 .modal-box{width:100%;max-width:380px;background:var(--panel);border:2px solid var(--glow);border-radius:20px;padding:18px;text-align:center}
 
-/* ساحة القتال (الحلبة) */
-#gameScreen{height:100dvh;max-width:980px;margin:auto;display:flex;flex-direction:column;padding:6px 8px;gap:6px}
-#arena{flex:1;width:100%;min-height:200px;border-radius:16px;border:2px solid var(--red);box-shadow:0 0 25px rgba(220,38,38,.4);display:block;touch-action:none;background:#0a0305}
+/* ساحة القتال (الحلبة) + تناسق الوضع الأفقي والعمودي بدون مطّ */
+#gameScreen{height:100dvh;width:100%;max-width:1100px;margin:auto;display:flex;flex-direction:column;padding:6px 8px;gap:6px;position:relative}
+.arena-wrap{flex:1;width:100%;min-height:160px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+#arena{width:100%;height:100%;border-radius:16px;border:2px solid var(--red);box-shadow:0 0 25px rgba(220,38,38,.4);display:block;touch-action:none;background:#0a0305}
 
-/* أزرار التحكم المحسّنة */
-.controls{display:flex;justify-content:space-between;align-items:center;height:86px;padding:0 6px;flex:none;direction:ltr}
+/* أزرار التحكم */
+.controls{display:flex;justify-content:space-between;align-items:center;height:82px;padding:0 6px;flex:none;direction:ltr}
 .dpad{display:flex;align-items:center;gap:6px}
 .act-pad{display:flex;align-items:center;gap:8px}
 .cbtn{width:54px;height:54px;border-radius:50%;border:2px solid rgba(255,255,255,.22);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 1.05rem system-ui;cursor:pointer;touch-action:none;box-shadow:0 4px 10px rgba(0,0,0,.6),inset 0 2px 4px rgba(255,255,255,.2);transition:transform .05s}
@@ -91,9 +92,29 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at top,#280911 
 .c-super.ready{opacity:1;background:radial-gradient(circle,#fde047,#dc2626);color:#140305;border-color:#fff;box-shadow:0 0 18px #ff2a4b;animation:pulse .9s infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 
+/* تحسين الوضع الأفقي (Landscape) عند قلب الجوال */
+@media (orientation: landscape) and (max-height: 520px) {
+  #gameScreen{padding:4px 10px;gap:2px}
+  #gameScreen .top-header{padding:0 4px}
+  #gameScreen .pill,#gameScreen .icon-btn{padding:4px 9px;font-size:.75rem}
+  .controls{
+    position:fixed;bottom:8px;left:12px;right:12px;
+    height:auto;pointer-events:none;z-index:20;padding:0;
+  }
+  .dpad,.act-pad{pointer-events:auto;opacity:.88}
+  .cbtn{width:46px;height:46px;font-size:.95rem}
+  .c-jump{width:42px;height:42px;margin-bottom:10px}
+  .c-punch,.c-kick{width:48px;height:48px}
+  .c-super{width:50px;height:50px}
+}
+
 /* لوحة المتصدرين */
-.lb-row{display:flex;justify-content:space-between;align-items:center;background:var(--panel2);padding:9px 12px;border-radius:11px;margin-bottom:6px;border:1px solid rgba(255,42,75,.25);font-size:.88rem}
-.lb-row.me{border-color:var(--gold);background:rgba(251,191,36,.12)}
+.lb-header{display:grid;grid-template-columns:1fr 82px 82px;align-items:center;padding:6px 12px;font-size:.78rem;color:var(--muted);font-weight:800;border-bottom:1px solid rgba(255,42,75,.3);margin-bottom:6px;text-align:center}
+.lb-header div:first-child{text-align:right}
+.lb-row{display:grid;grid-template-columns:1fr 82px 82px;align-items:center;background:var(--panel2);padding:9px 12px;border-radius:11px;margin-bottom:6px;border:1px solid rgba(255,42,75,.25);font-size:.86rem;text-align:center}
+.lb-row div:first-child{text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-row.me{border-color:var(--gold);background:rgba(251,191,36,.14)}
+.stat-badge{background:rgba(0,0,0,.4);padding:3px 6px;border-radius:8px;font-weight:900;font-size:.8rem}
 </style>
 </head>
 <body>
@@ -102,7 +123,10 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at top,#280911 
 <div class="screen" id="startScreen">
   <div class="top-header">
     <button class="icon-btn" id="adminCrownBtn" title="لوحة الأدمن">👑</button>
-    <div class="pill">🏆 انتصاراتك: <span id="topWins">0</span></div>
+    <div style="display:flex;gap:6px">
+      <div class="pill">🏆 <span id="topWins">0</span></div>
+      <div class="pill">👑 <span id="topChamps">0</span></div>
+    </div>
   </div>
 
   <div class="hero-box">
@@ -122,6 +146,7 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at top,#280911 
     <div class="pill">👤 <span id="hubPlayerName">لاعب</span></div>
     <div style="display:flex;gap:6px">
       <div class="pill">🏆 <span id="hubWins">0</span></div>
+      <div class="pill">👑 <span id="hubChamps">0</span></div>
       <div class="pill">🪙 <span id="hubCoins">200</span></div>
     </div>
   </div>
@@ -138,9 +163,9 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at top,#280911 
       <small>اختر مقاتلك وخصمك من الـ 10</small>
     </div>
     <div class="mode-card" id="openTourneyBtn">
-      <div class="ico">🏆</div>
+      <div class="ico">👑</div>
       <b>طور البطولة</b>
-      <small>تدرّج لين توصل للبيق بوس N I F ☠️</small>
+      <small>اهزم الكل لين البيق بوس N I F وحقق بطولة</small>
     </div>
     <div class="mode-card" id="openShopBtn">
       <div class="ico">🛒</div>
@@ -149,8 +174,8 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at top,#280911 
     </div>
     <div class="mode-card" id="openLbBtn">
       <div class="ico">📊</div>
-      <b>المتصدرين والأخويا</b>
-      <small>شارك كود انتصاراتك وشوف ترتيبهم</small>
+      <b>المتصدرين</b>
+      <small>شوف الانتصارات والبطولات وشارك رابطك</small>
     </div>
   </div>
 
@@ -204,32 +229,39 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at top,#280911 
 <div class="screen" id="lbScreen" hidden>
   <div class="top-header">
     <button class="icon-btn" id="lbBackBtn">🔙 رجوع</button>
-    <b style="color:var(--gold)">🏆 المتصدرين والأخويا</b>
-    <div class="pill">🏆 <span id="lbMyWins">0</span></div>
+    <b style="color:var(--gold)">🏆 المتصدرين</b>
+    <div class="pill">🏆 <span id="lbMyWins">0</span> · 👑 <span id="lbMyChamps">0</span></div>
   </div>
 
-  <div style="width:100%;max-width:520px;background:var(--panel);border:1px solid rgba(255,42,75,.4);border-radius:16px;padding:12px">
-    <div style="font-size:.82rem;color:var(--muted);margin-bottom:6px">أرسل كودك لأخوياك أو الصق كودهم هنا عشان تشوفون انتصارات بعض:</div>
-    <div style="display:flex;gap:6px;margin-bottom:8px">
-      <button class="buy-btn" id="copyCodeBtn">📤 انسخ كود انتصاراتي وأرسله</button>
-    </div>
+  <div style="width:100%;max-width:540px;background:var(--panel);border:1px solid rgba(255,42,75,.4);border-radius:16px;padding:12px">
+    <div style="font-size:.82rem;color:var(--muted);margin-bottom:8px">انسخ رابطك وأرسله لخويك، وإذا أرسل لك رابطه افتحه أو الصقه هنا عشان ينضاف في قائمتك:</div>
+    <button class="buy-btn" id="copyLinkBtn" style="margin-bottom:8px;padding:9px;font-size:.85rem">🔗 انسخ رابط انتصاراتي وبطولاتي للمشاركة</button>
     <div style="display:flex;gap:6px">
-      <input class="name-input" id="friendCodeInput" style="margin:0;padding:8px;font-size:.8rem" placeholder="الصق كود خويك هنا...">
+      <input class="name-input" id="friendLinkInput" style="margin:0;padding:8px;font-size:.8rem" placeholder="الصق رابط أو كود خويك هنا...">
       <button class="icon-btn" id="addFriendBtn" style="background:var(--red)">إضافة</button>
     </div>
   </div>
 
-  <div id="lbList" style="width:100%;max-width:520px;overflow-y:auto;max-height:46dvh"></div>
+  <div style="width:100%;max-width:540px;flex:1;display:flex;flex-direction:column;overflow:hidden;margin-top:6px">
+    <div class="lb-header">
+      <div>اللاعب</div>
+      <div>الانتصارات</div>
+      <div>البطولات</div>
+    </div>
+    <div id="lbList" style="overflow-y:auto;flex:1;padding-bottom:8px"></div>
+  </div>
 </div>
 
-<!-- 6. شاشة القتال -->
+<!-- 6. شاشة القتال داخل الحلبة -->
 <div id="gameScreen" hidden>
   <div class="top-header">
     <button class="icon-btn" id="quitFightBtn">🏳️ انسحاب</button>
     <div class="pill" id="arenaBanner">مضاربة 1 ضد 1</div>
     <button class="icon-btn" id="soundToggleBtn">🔊</button>
   </div>
-  <canvas id="arena"></canvas>
+  <div class="arena-wrap">
+    <canvas id="arena"></canvas>
+  </div>
   <div class="controls">
     <div class="dpad">
       <button class="cbtn c-move" id="btnLeft">◀<small>يسار</small></button>
@@ -257,6 +289,7 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at top,#280911 
       <p style="font-size:.85rem;color:#4ade80">تم تفعيل صلاحيات الأدمن بنجاح!</p>
       <button class="btn-sub" id="admAddCoins">🪙 إضافة +1000 عملة</button>
       <button class="btn-sub" id="admAddWins">🏆 إضافة +10 انتصارات</button>
+      <button class="btn-sub" id="admAddChamps">👑 إضافة +1 بطولة</button>
       <button class="btn-sub" id="admUnlockAll">🔓 فتح كل الملابس والأسلحة</button>
     </div>
     <button class="btn-sub" style="margin-top:12px;border-color:#52525b" id="closeAdminBtn">إغلاق</button>
@@ -266,27 +299,62 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at top,#280911 
 <script>
 const $=id=>document.getElementById(id);
 
-const SAVE_KEY='fazah_v3_save';
+const SAVE_KEY='fazah_v4_save';
 let save=JSON.parse(localStorage.getItem(SAVE_KEY)||'null')||{
-  name:'',coins:200,wins:0,
+  name:'',coins:200,wins:0,championships:0,
   hero:'fuad',enemy:'shawli',
   outfit:'default',weapon:'none',
   ownedOutfits:['default'],ownedWeapons:['none'],
   friends:[
-    {name:'البيق بوس N I F ☠️',wins:25},
-    {name:'استاذ شاولي مصري',wins:14},
-    {name:'عبد العزيز دافور',wins:9}
+    {name:'البيق بوس N I F ☠️',wins:30,championships:5},
+    {name:'استاذ شاولي مصري',wins:18,championships:2},
+    {name:'عبد العزيز دافور',wins:11,championships:1}
   ]
 };
+if(typeof save.championships!=='number')save.championships=0;
+
 function persist(){
   localStorage.setItem(SAVE_KEY,JSON.stringify(save));
   $('topWins').textContent=save.wins;
+  $('topChamps').textContent=save.championships;
   $('hubWins').textContent=save.wins;
+  $('hubChamps').textContent=save.championships;
   $('hubCoins').textContent=save.coins;
   $('selCoins').textContent=save.coins;
   $('shopCoins').textContent=save.coins;
   $('lbMyWins').textContent=save.wins;
+  $('lbMyChamps').textContent=save.championships;
 }
+
+function encodeShare(obj){
+  return btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+}
+function decodeShare(str){
+  return JSON.parse(decodeURIComponent(escape(atob(str))));
+}
+function upsertFriend(data){
+  if(!data||!data.name||data.name===save.name)return false;
+  const idx=save.friends.findIndex(f=>f.name===data.name);
+  const entry={name:data.name,wins:Number(data.wins)||0,championships:Number(data.championships)||0};
+  if(idx>=0)save.friends[idx]=entry;
+  else save.friends.push(entry);
+  persist();
+  return true;
+}
+
+(function checkUrlImport(){
+  try{
+    const params=new URLSearchParams(location.search);
+    const p=params.get('p');
+    if(p){
+      const data=decodeShare(p);
+      if(upsertFriend(data)){
+        setTimeout(()=>alert(`تمت إضافة/تحديث (${data.name}) في المتصدرين!\nالانتصارات: ${data.wins} | البطولات: ${data.championships}`),350);
+      }
+      history.replaceState(null,'',location.pathname);
+    }
+  }catch(e){}
+})();
 
 const FIGHTERS={
   fuad:{name:'فواد الاحول',tag:'حول خادع',hp:105,spd:305,jmp:680,pwr:1.05,skin:'#e3b488',shirt:'#f8fafc',pants:'#18181b',head:'cross',col:'#ff2a4b'},
@@ -521,6 +589,7 @@ $('unlockAdminBtn').onclick=()=>{
 };
 $('admAddCoins').onclick=()=>{save.coins+=1000;persist();alert('تمت إضافة 1000 عملة!')};
 $('admAddWins').onclick=()=>{save.wins+=10;persist();alert('تمت إضافة 10 انتصارات!')};
+$('admAddChamps').onclick=()=>{save.championships+=1;persist();alert('تمت إضافة +1 بطولة!')};
 $('admUnlockAll').onclick=()=>{
   save.ownedOutfits=Object.keys(OUTFITS);
   save.ownedWeapons=Object.keys(WEAPONS);
@@ -562,7 +631,7 @@ $('openQuickBtn').onclick=()=>{
 };
 $('openTourneyBtn').onclick=()=>{
   gameMode='tourney';tourneyStage=0;
-  $('selectTitle').textContent='طور البطولة · واجه الكل لين البيق بوس N I F';
+  $('selectTitle').textContent='طور البطولة · اهزم الكل وحقق بطولة 🏆';
   $('enemyPickSection').hidden=true;
   renderRosters();
   showScreen('selectScreen');
@@ -615,48 +684,87 @@ $('tabWeapons').onclick=()=>{shopTab='weapons';$('tabWeapons').classList.add('ac
 
 function renderLeaderboard(){
   const list=$('lbList');list.innerHTML='';
-  const all=[{name:save.name+' (أنت)',wins:save.wins,me:true},...save.friends];
-  all.sort((a,b)=>b.wins-a.wins);
+  const all=[
+    {name:save.name+' (أنت)',wins:save.wins,championships:save.championships,me:true},
+    ...save.friends.map(f=>({name:f.name,wins:f.wins||0,championships:f.championships||0,me:false}))
+  ];
+  all.sort((a,b)=>(b.championships-a.championships)||(b.wins-a.wins));
   all.forEach((p,idx)=>{
     const row=document.createElement('div');
     row.className='lb-row'+(p.me?' me':'');
     const medal=idx===0?'🥇':idx===1?'🥈':idx===2?'🥉':`#${idx+1}`;
-    row.innerHTML=`<div><b>${medal} ${p.name}</b></div><div style="color:var(--gold);font-weight:900">🏆 ${p.wins} انتصار</div>`;
+    row.innerHTML=`
+      <div><b>${medal} ${p.name}</b></div>
+      <div><span class="stat-badge" style="color:#fbbf24">🏆 ${p.wins}</span></div>
+      <div><span class="stat-badge" style="color:#4ade80">👑 ${p.championships}</span></div>
+    `;
     list.append(row);
   });
 }
 $('openLbBtn').onclick=()=>{renderLeaderboard();showScreen('lbScreen')};
 $('lbBackBtn').onclick=()=>{updateHubInfo();showScreen('hubScreen')};
 
-$('copyCodeBtn').onclick=()=>{
-  const code='FAZAH:'+btoa(unescape(encodeURIComponent(JSON.stringify({name:save.name,wins:save.wins}))));
-  if(navigator.clipboard)navigator.clipboard.writeText(code);
-  alert('تم نسخ كود انتصاراتك! أرسله لخويك في الواتس:\n\n'+code);
-};
-$('addFriendBtn').onclick=()=>{
-  const raw=$('friendCodeInput').value.trim();
-  if(!raw.startsWith('FAZAH:')){alert('الكود غير صحيح! تأكد إنك نسخت كود فزعة كامل.');return}
-  try{
-    const data=JSON.parse(decodeURIComponent(escape(atob(raw.slice(6)))));
-    if(!data.name)throw 0;
-    const idx=save.friends.findIndex(f=>f.name===data.name);
-    if(idx>=0)save.friends[idx].wins=data.wins;
-    else save.friends.push({name:data.name,wins:data.wins||0});
-    $('friendCodeInput').value='';
-    persist();renderLeaderboard();
-    alert(`تم تحديث انتصارات خويك (${data.name}): ${data.wins} انتصار!`);
-  }catch(e){alert('تعذر قراءة الكود!')}
+$('copyLinkBtn').onclick=()=>{
+  const payload=encodeShare({name:save.name,wins:save.wins,championships:save.championships});
+  const baseUrl=location.href.split('?')[0];
+  const shareUrl=`${baseUrl}?p=${payload}`;
+  const msg=`تحداني في لعبة فزعة! 🔥\nاللاعب: ${save.name}\n🏆 الانتصارات: ${save.wins}\n👑 البطولات: ${save.championships}\nافتح الرابط عشان أطلع عندك في المتصدرين:\n${shareUrl}`;
+  if(navigator.clipboard)navigator.clipboard.writeText(msg);
+  alert('تم نسخ رابط انتصاراتك وبطولاتك! أرسله لخويك في الواتس، وأي واحد يفتح الرابط بينضاف عنده اسمك ونتائجك فوراً.');
 };
 
+$('addFriendBtn').onclick=()=>{
+  const raw=$('friendLinkInput').value.trim();
+  if(!raw)return;
+  try{
+    let token='';
+    if(raw.includes('?p=')){
+      token=raw.split('?p=')[1].split(/[\s&]/)[0];
+    }else if(raw.startsWith('FAZAH:')){
+      token=raw.slice(6);
+    }else{
+      token=raw;
+    }
+    const data=decodeShare(token);
+    if(!data.name)throw 0;
+    if(data.name===save.name){alert('هذا رابطك أنت!');return}
+    upsertFriend(data);
+    $('friendLinkInput').value='';
+    renderLeaderboard();
+    alert(`تمت إضافة/تحديث (${data.name}) في المتصدرين!\n🏆 الانتصارات: ${data.wins||0}\n👑 البطولات: ${data.championships||0}`);
+  }catch(e){
+    alert('الرابط غير صالح! تأكد إنك نسخت رابط خويك كامل.');
+  }
+};
+
+// ================= محرك الحلبة (بدون مطّ وبنسبة أبعاد ثابتة في كل الأوضاع) =================
 const cv=$('arena'),ctx=cv.getContext('2d');
 const W=800,H=420,GROUND=345;
+
 function resizeArena(){
-  const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;
-  if(!r.width)return;
-  cv.width=r.width*d;cv.height=r.height*d;
+  const wrap=cv.parentElement;
+  if(!wrap)return;
+  const maxW=wrap.clientWidth;
+  const maxH=wrap.clientHeight;
+  if(!maxW||!maxH)return;
+
+  const targetRatio=W/H;
+  let dispW=maxW;
+  let dispH=maxW/targetRatio;
+  if(dispH>maxH){
+    dispH=maxH;
+    dispW=maxH*targetRatio;
+  }
+  cv.style.width=Math.floor(dispW)+'px';
+  cv.style.height=Math.floor(dispH)+'px';
+
+  const d=Math.min(devicePixelRatio||1,2);
+  cv.width=Math.floor(dispW*d);
+  cv.height=Math.floor(dispH*d);
   ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);
 }
 addEventListener('resize',resizeArena);
+addEventListener('orientationchange',()=>setTimeout(resizeArena,120));
 
 let p1,p2,projs=[],parts=[],round=1,w1=0,w2=0,rState='stop',rTimer=0,shake=0,slowMo=1,gTime=0;
 const keys={left:false,right:false};
@@ -678,7 +786,7 @@ function startMatch(){
   round=1;w1=0;w2=0;
   resetRound();
   showScreen('gameScreen');
-  resizeArena();
+  requestAnimationFrame(resizeArena);
 }
 
 function resetRound(){
@@ -787,6 +895,10 @@ function hitTarget(tgt,att,dmg,kx,ky,heavy){
     if(w1>=2){
       save.wins++;
       save.coins+=(gameMode==='tourney'?150:75);
+      if(gameMode==='tourney'&&tourneyStage===tourneyOrder.length-1){
+        save.championships++;
+        save.coins+=350;
+      }
       persist();
     }
   }
@@ -898,10 +1010,10 @@ function drawHUD(){
 
   if(rState==='intro'||rState==='over'){
     ctx.fillStyle='rgba(12,3,6,.85)';
-    ctx.beginPath();ctx.roundRect(W/2-205,H/2-55,410,110,18);ctx.fill();
+    ctx.beginPath();ctx.roundRect(W/2-215,H/2-55,430,110,18);ctx.fill();
     ctx.strokeStyle='#ff2a4b';ctx.lineWidth=2;ctx.stroke();
 
-    ctx.fillStyle='#fbbf24';ctx.font='900 26px system-ui';ctx.textAlign='center';
+    ctx.fillStyle='#fbbf24';ctx.font='900 25px system-ui';ctx.textAlign='center';
     if(rState==='intro'){
       ctx.fillText(rTimer>0.45?`الجولة ${round}`:'ابـدأ الـمـضـاربـة! 🔥',W/2,H/2+8);
     }else{
@@ -914,7 +1026,7 @@ function drawHUD(){
             title='🔥 تأهلت للخصم التالي!';
             sub='اضغط هنا لمواصلة البطولة';
           }else{
-            title=gameMode==='tourney'?'👑 هزمت الكل وبطل فزعة!':'🏆 مبروك الفوز (+1 انتصار)';
+            title=gameMode==='tourney'?'👑 حققت البطولة (+1 بطولة)!':'🏆 مبروك الفوز (+1 انتصار)';
             sub='اضغط هنا للعب مرة ثانية';
           }
         }else{
@@ -933,6 +1045,8 @@ cv.addEventListener('pointerdown',()=>{
   if(rState==='over'&&(w1>=2||w2>=2)){
     if(w1>=2&&gameMode==='tourney'&&tourneyStage<tourneyOrder.length-1){
       tourneyStage++;
+    }else if(gameMode==='tourney'){
+      tourneyStage=0;
     }
     startMatch();
   }
