@@ -35,7 +35,7 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at top,#280911 
 .name-input:focus{border-color:var(--glow);box-shadow:0 0 15px rgba(255,42,75,.4)}
 .btn-main{width:100%;padding:14px;border:0;border-radius:15px;font:900 1.15rem system-ui;background:linear-gradient(180deg,#ff2a4b,#b91c1c);color:#fff;box-shadow:0 5px 0 #5c0a0a;cursor:pointer;transition:.1s}
 .btn-main:active{transform:translateY(3px);box-shadow:0 2px 0 #5c0a0a}
-.btn-sub{width:100%;padding:11px;border-radius:13px;border:1px solid rgba(255,42,75,.4);background:var(--panel2);color:#fff;font:800 .95rem system-ui;cursor:pointer;margin-top:8px}
+.btn-sub{width:100%;padding:11px;border-radius:13px;border:1px solid rgba(255,42,75,.4);background:var(--panel2);color:#fff;font:800 .92rem system-ui;cursor:pointer;margin-top:8px}
 
 /* اللوبي الرئيسي */
 .hub-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%;max-width:560px;margin:auto 0}
@@ -77,8 +77,15 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at top,#280911 
 .buy-btn.equipped{background:#22c55e;color:#fff}
 .buy-btn.owned{background:#3f3f46;color:#fff}
 
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
-.modal-box{width:100%;max-width:380px;background:var(--panel);border:2px solid var(--glow);border-radius:20px;padding:18px;text-align:center}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:14px;z-index:50}
+.modal-box{width:100%;max-width:410px;max-height:90dvh;overflow-y:auto;background:var(--panel);border:2px solid var(--glow);border-radius:20px;padding:16px;text-align:center}
+
+/* قائمة الحذف داخل لوحة الأدمن */
+.adm-list{max-height:185px;overflow-y:auto;background:#0c0305;border:1px solid rgba(255,42,75,.35);border-radius:12px;padding:6px;margin:8px 0;text-align:right}
+.adm-item{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.08);font-size:.82rem}
+.adm-item:last-child{border-bottom:0}
+.del-btn{background:#dc2626;color:#fff;border:0;border-radius:8px;padding:4px 9px;font:800 .74rem system-ui;cursor:pointer}
+.del-btn:active{transform:scale(.93)}
 
 /* ساحة القتال + ثيمات الأماكن */
 #gameScreen{height:100dvh;width:100%;max-width:1100px;margin:auto;display:flex;flex-direction:column;padding:6px 8px;gap:6px;position:relative}
@@ -101,7 +108,6 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at top,#280911 
 .c-super.ready{opacity:1;background:radial-gradient(circle,#fde047,#dc2626);color:#140305;border-color:#fff;box-shadow:0 0 18px #ff2a4b;animation:pulse .9s infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 
-/* تحسين الوضع الأفقي (Landscape) عند قلب الجوال */
 @media (orientation: landscape) and (max-height: 520px) {
   #gameScreen{padding:4px 10px;gap:2px}
   #gameScreen .top-header{padding:0 4px}
@@ -128,7 +134,7 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at top,#280911 
 </head>
 <body>
 
-<!-- 1. شاشة البداية (تظهر فقط أول مرة أو عند طلب تغيير الاسم) -->
+<!-- 1. شاشة البداية -->
 <div class="screen" id="startScreen">
   <div class="top-header">
     <button class="icon-btn" id="adminCrownBtn" title="لوحة الأدمن">👑</button>
@@ -187,7 +193,7 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at top,#280911 
     <div class="mode-card" id="openLbBtn">
       <div class="ico">📊</div>
       <b>المتصدرين</b>
-      <small>شوف انتصاراتك وبطولاتك وشارك رابطك</small>
+      <small>اللاعبين الحقيقيين فقط · شارك رابطك مع أخوياك</small>
     </div>
   </div>
 
@@ -303,22 +309,38 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at top,#280911 
       <button class="btn-main" id="unlockAdminBtn">دخول</button>
     </div>
     <div id="adminPanelView" hidden>
-      <p style="font-size:.85rem;color:#4ade80">تم تفعيل صلاحيات الأدمن بنجاح!</p>
-      <button class="btn-sub" id="admAddCoins">🪙 إضافة +2000 عملة</button>
-      <button class="btn-sub" id="admAddWins">🏆 إضافة +10 انتصارات</button>
-      <button class="btn-sub" id="admAddChamps">👑 إضافة +1 بطولة</button>
-      <button class="btn-sub" id="admUnlockAll">🔓 فتح كل الملابس والأسلحة الـ 20</button>
+      <p style="font-size:.8rem;color:#4ade80;margin:0 0 8px">تم تفعيل صلاحيات الأدمن بنجاح!</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+        <button class="btn-sub" style="margin:0" id="admAddCoins">🪙 +2000 عملة</button>
+        <button class="btn-sub" style="margin:0" id="admAddWins">🏆 +10 انتصارات</button>
+        <button class="btn-sub" style="margin:0" id="admAddChamps">👑 +1 بطولة</button>
+        <button class="btn-sub" style="margin:0" id="admUnlockAll">🔓 فتح الكل</button>
+      </div>
+
+      <!-- قسم الحذف النهائي للأشخاص من المتصدرين -->
+      <div style="margin-top:12px;border-top:1px solid rgba(255,42,75,.3);padding-top:10px;text-align:right">
+        <b style="font-size:.84rem;color:var(--glow);display:block;margin-bottom:4px">🗑️ حذف لاعب نهائياً من المتصدرين:</b>
+        <small style="font-size:.7rem;color:var(--muted);display:block;margin-bottom:6px">أي لاعب تحذفه هنا ينحذف نهائياً من قائمة المتصدرين، ولما تنسخ رابطك وترسله لأخوياك ينحذف عندهم تلقائياً ولا يرجع!</small>
+        <div class="adm-list" id="adminPlayersList"></div>
+        <button class="btn-sub" style="background:#7f1d1d;border-color:#ef4444;font-size:.78rem;padding:7px" id="admClearAllFriends">⚠️ حذف كل اللاعبين المضافين نهائياً</button>
+      </div>
     </div>
-    <button class="btn-sub" style="margin-top:12px;border-color:#52525b" id="closeAdminBtn">إغلاق</button>
+    <button class="btn-sub" style="margin-top:10px;border-color:#52525b" id="closeAdminBtn">إغلاق</button>
   </div>
 </div>
 
 <script>
 const $=id=>document.getElementById(id);
 
-// نظام حفظ مستمر يقرأ حتى من الإصدارات السابقة عشان ما يضيع اسم اللاعب أو انتصاراته أبداً
-const SAVE_KEY='fazah_v6_save';
-const OLD_KEYS=['fazah_v5_save','fazah_v4_save','fazah_v3_save','fazah_save'];
+const SAVE_KEY='fazah_v7_save';
+const OLD_KEYS=['fazah_v6_save','fazah_v5_save','fazah_v4_save','fazah_v3_save','fazah_save'];
+
+// الأسماء الوهمية القديمة التي يتم تنظيفها تلقائياً حتى لا تظهر لأي لاعب
+const BOT_NAMES=['البيق بوس N I F ☠️','استاذ شاولي مصري','عبد العزيز دافور'];
+
+function normName(n){
+  return String(n||'').trim().toLowerCase();
+}
 
 function loadSave(){
   let raw=localStorage.getItem(SAVE_KEY);
@@ -335,13 +357,19 @@ function loadSave(){
     hero:'fuad',enemy:'shawli',stage:'ring',
     outfit:'default',weapon:'none',
     ownedOutfits:['default'],ownedWeapons:['none'],
-    friends:[
-      {name:'البيق بوس N I F ☠️',wins:30,championships:5},
-      {name:'استاذ شاولي مصري',wins:18,championships:2},
-      {name:'عبد العزيز دافور',wins:11,championships:1}
-    ]
+    friends:[],
+    bannedNames:[]
   };
   if(!data)return base;
+
+  const banned=Array.isArray(data.bannedNames)?data.bannedNames:[];
+  const cleanFriends=(Array.isArray(data.friends)?data.friends:[]).filter(f=>{
+    if(!f||!f.name)return false;
+    if(BOT_NAMES.includes(f.name))return false;
+    if(banned.some(b=>normName(b)===normName(f.name)))return false;
+    return true;
+  });
+
   return{
     ...base,
     ...data,
@@ -350,13 +378,20 @@ function loadSave(){
     championships:Number(data.championships)||0,
     ownedOutfits:Array.isArray(data.ownedOutfits)&&data.ownedOutfits.length?data.ownedOutfits:['default'],
     ownedWeapons:Array.isArray(data.ownedWeapons)&&data.ownedWeapons.length?data.ownedWeapons:['none'],
-    friends:Array.isArray(data.friends)?data.friends:base.friends
+    friends:cleanFriends,
+    bannedNames:banned
   };
 }
 
 let save=loadSave();
 
 function persist(){
+  // التأكد دائماً أن المحظورين والوهميين غير موجودين في القائمة
+  save.friends=save.friends.filter(f=>
+    f&&f.name&&
+    !BOT_NAMES.includes(f.name)&&
+    !save.bannedNames.some(b=>normName(b)===normName(f.name))
+  );
   localStorage.setItem(SAVE_KEY,JSON.stringify(save));
   $('topWins').textContent=save.wins;
   $('topChamps').textContent=save.championships;
@@ -375,9 +410,50 @@ function encodeShare(obj){
 function decodeShare(str){
   return JSON.parse(decodeURIComponent(escape(atob(str))));
 }
+
+function isBanned(name){
+  return save.bannedNames.some(b=>normName(b)===normName(name));
+}
+
+function banPlayerPermanently(name){
+  if(!name)return;
+  if(!isBanned(name))save.bannedNames.push(name);
+  save.friends=save.friends.filter(f=>normName(f.name)!==normName(name));
+  // إذا كان الأدمن يحذف نفسه بالخطأ يصفر اسمه وبياناته
+  if(normName(save.name)===normName(name)){
+    save.name='';
+    save.wins=0;
+    save.championships=0;
+  }
+  persist();
+}
+
 function upsertFriend(data){
-  if(!data||!data.name||data.name===save.name)return false;
-  const idx=save.friends.findIndex(f=>f.name===data.name);
+  if(!data||!data.name)return false;
+
+  // 1. مزامنة قائمة المحذوفين نهائياً من رابط الأدمن إلى جوال أي لاعب يفتح الرابط!
+  if(Array.isArray(data.ban)){
+    data.ban.forEach(bn=>{
+      if(bn&&!isBanned(bn))save.bannedNames.push(bn);
+      save.friends=save.friends.filter(f=>normName(f.name)!==normName(bn));
+      // إذا كان اللاعب نفسه محذوفاً من الأدمن، يتم تصفير اسمه ونتائجه فوراً
+      if(save.name&&normName(save.name)===normName(bn)){
+        save.name='';
+        save.wins=0;
+        save.championships=0;
+      }
+    });
+  }
+
+  // 2. إذا كان صاحب الرابط محذوفاً نهائياً لا تتم إضافته أبداً
+  if(BOT_NAMES.includes(data.name)||isBanned(data.name)){
+    persist();
+    return false;
+  }
+
+  if(save.name&&normName(data.name)===normName(save.name))return false;
+
+  const idx=save.friends.findIndex(f=>normName(f.name)===normName(data.name));
   const entry={name:data.name,wins:Number(data.wins)||0,championships:Number(data.championships)||0};
   if(idx>=0)save.friends[idx]=entry;
   else save.friends.push(entry);
@@ -391,15 +467,18 @@ function upsertFriend(data){
     const p=params.get('p');
     if(p){
       const data=decodeShare(p);
-      if(upsertFriend(data)){
-        setTimeout(()=>alert(`تمت إضافة/تحديث (${data.name}) في المتصدرين!\nالانتصارات: ${data.wins} | البطولات: ${data.championships}`),350);
-      }
+      const added=upsertFriend(data);
       history.replaceState(null,'',location.pathname);
+      if(added){
+        setTimeout(()=>alert(`تمت إضافة/تحديث (${data.name}) في المتصدرين!\nالانتصارات: ${data.wins} | البطولات: ${data.championships}`),350);
+      }else if(Array.isArray(data.ban)&&data.ban.length){
+        setTimeout(()=>alert('تم تحديث قائمة المتصدرين وحذف الأسماء المستبعدة!'),350);
+      }
     }
   }catch(e){}
 })();
 
-// ================= الأماكن السبعة (7 ملاعب بثيمات وألوان شاشة مختلفة) =================
+// ================= الأماكن السبعة =================
 const STAGES={
   ring:{
     name:'الحلبة',icon:'🥊',
@@ -458,7 +537,6 @@ const FIGHTERS={
   nif:{name:'البيق بوس N I F ☠️',tag:'أقوى شخصية 🔥',hp:200,spd:355,jmp:740,pwr:1.55,skin:'#e5b88f',shirt:'#09090b',pants:'#000000',head:'boss',col:'#fbbf24',isBoss:true}
 };
 
-// ================= 10 ملابس وأطقم مرتبة من العادي إلى الأقوى =================
 const OUTFITS={
   default:{rank:1,name:'اللبس الأساسي',desc:'طقم المقاتل الأصلي',price:0,hpBonus:0,shirt:null,pants:null,aura:null,icon:'🥋',style:'basic'},
   pajama:{rank:2,name:'بيجامة النوم المريحة',desc:'+5 صحة · راحة تامة في الضرب',price:80,hpBonus:5,shirt:'#60a5fa',pants:'#93c5fd',aura:null,icon:'🛌',style:'pajama'},
@@ -472,7 +550,6 @@ const OUTFITS={
   shadow:{rank:10,name:'درع الظلام الأسطوري',desc:'+70 صحة · أقوى طقم في اللعبة 🔥',price:650,hpBonus:70,shirt:'#09090b',pants:'#000000',aura:'#ff2a4b',icon:'☠️',style:'shadow'}
 };
 
-// ================= 10 أسلحة ودروع قتالية مرتبة من الأضعف للأقوى (بدون مسدسات) =================
 const WEAPONS={
   none:{rank:1,name:'قبضة اليد',desc:'ضرب يدوي أساسي',price:0,bonus:1.0,reach:0,blockBonus:0,icon:'👊',color:'#ef4444',kind:'none'},
   stick:{rank:2,name:'عصا الخيزران',desc:'+12% ضرر · مدى متوسط',price:90,bonus:1.12,reach:16,blockBonus:0,icon:'🦯',color:'#d97706',kind:'stick'},
@@ -536,7 +613,6 @@ function drawFighter(c,fKey,x,y,dir,state,t,blocking,outfitKey='default',weaponK
     c.beginPath();c.moveTo(-14,-45);c.lineTo(-42,-32);c.lineTo(-14,-28);c.fill();
   }
 
-  // الأرجل
   const leg=state==='walk'?Math.sin(t*14)*13:0;
   const kick=state==='kick'?38:0;
   c.strokeStyle=pantsCol;c.lineWidth=isHeavy?12:9;c.lineCap='round';
@@ -549,15 +625,12 @@ function drawFighter(c,fKey,x,y,dir,state,t,blocking,outfitKey='default',weaponK
   if(kick>0){c.beginPath();c.ellipse(28+kick,-46,10,6,0,0,Math.PI*2);c.fill()}
   else{c.beginPath();c.ellipse(12+leg,-3,9,5,0,0,Math.PI*2);c.fill()}
 
-  // الجسم واللبس
   const bodyW=f.head==='big'?48:isHeavy?42:f.isBoss?38:32;
   c.fillStyle=shirtCol;
   if(out.style==='thobe'){
-    // ثوب طويل كامل
     c.beginPath();c.roundRect(-bodyW/2,-78,bodyW,66,8);c.fill();
     c.strokeStyle='#cbd5e1';c.lineWidth=1.5;c.strokeRect(-bodyW/2,-78,bodyW,66);
   }else if(out.style==='wrestler'){
-    // زي مصارعين (صدر مكشوف + حزام بطولة ذهبي)
     c.fillStyle=f.skin;
     c.beginPath();c.roundRect(-bodyW/2,-78,bodyW,44,10);c.fill();
     c.fillStyle='#dc2626';
@@ -568,7 +641,6 @@ function drawFighter(c,fKey,x,y,dir,state,t,blocking,outfitKey='default',weaponK
     c.beginPath();c.roundRect(-bodyW/2,-78,bodyW,44,10);c.fill();
   }
 
-  // تفاصيل الملابس الخاصة (ميسي، كريستيانو، ساموراي، بيجامة)
   if(out.style==='messi'){
     c.fillStyle='#ffffff';
     c.fillRect(-bodyW/2+4,-78,6,44);c.fillRect(bodyW/2-10,-78,6,44);
@@ -592,7 +664,6 @@ function drawFighter(c,fKey,x,y,dir,state,t,blocking,outfitKey='default',weaponK
     c.fillText('NIF',2,-54);
   }
 
-  // الرأس
   const hy=-95;
   if(f.head==='potato'){
     c.fillStyle='#d4a373';c.beginPath();c.ellipse(0,hy,18,22,0,0,Math.PI*2);c.fill();
@@ -606,7 +677,6 @@ function drawFighter(c,fKey,x,y,dir,state,t,blocking,outfitKey='default',weaponK
     c.fillStyle=f.skin;c.beginPath();c.arc(0,hy,f.head==='big'?18:16,0,Math.PI*2);c.fill();
   }
 
-  // شماغ للثوب أو خوذة للساموراي
   if(out.style==='thobe'){
     c.fillStyle='#dc2626';
     c.beginPath();c.moveTo(-17,hy-12);c.lineTo(17,hy-12);c.lineTo(19,hy+10);c.lineTo(-19,hy+10);c.fill();
@@ -650,7 +720,6 @@ function drawFighter(c,fKey,x,y,dir,state,t,blocking,outfitKey='default',weaponK
     c.beginPath();c.arc(7,hy-4,2.8,0,Math.PI*2);c.fill();
   }
 
-  // اليد والسلاح / الدرع
   const punch=state==='punch'?34:state==='super'?38:0;
   c.strokeStyle=f.skin;c.lineWidth=isHeavy?10:8;c.lineCap='round';
   let handX=22,handY=-68;
@@ -668,12 +737,10 @@ function drawFighter(c,fKey,x,y,dir,state,t,blocking,outfitKey='default',weaponK
   }
   c.stroke();
 
-  // رسم السلاح أو الدرع حسب نوعه
   if(weaponKey!=='none'){
     c.save();
     c.translate(handX,handY);
     if(wep.kind==='shield'||wep.kind==='boss_set'){
-      // رسم الدرع على الذراع
       c.fillStyle=wep.kind==='boss_set'?'#fbbf24':'#38bdf8';
       c.strokeStyle='#fff';c.lineWidth=2;
       c.beginPath();c.ellipse(4,2,10,22,0,0,Math.PI*2);c.fill();c.stroke();
@@ -729,7 +796,6 @@ function updateHubInfo(){
 $('playerNameInput').value=save.name;
 persist();
 
-// الدخول التلقائي للوبي مباشرة إذا كان الاسم مسجل مسبقاً!
 if(save.name&&save.name.trim().length>0){
   updateHubInfo();
   showScreen('hubScreen');
@@ -740,6 +806,10 @@ if(save.name&&save.name.trim().length>0){
 $('enterHubBtn').onclick=()=>{
   const n=$('playerNameInput').value.trim();
   if(!n){$('playerNameInput').focus();return}
+  if(isBanned(n)){
+    alert('هذا الاسم محظور من قائمة المتصدرين! اختر اسماً آخر.');
+    return;
+  }
   save.name=n;persist();
   updateHubInfo();
   showScreen('hubScreen');
@@ -748,6 +818,53 @@ $('backToStartBtn').onclick=()=>{
   $('playerNameInput').value=save.name;
   showScreen('startScreen');
 };
+
+// ================= لوحة الأدمن + الحذف النهائي للأشخاص =================
+function renderAdminPlayersList(){
+  const box=$('adminPlayersList');
+  if(!box)return;
+  box.innerHTML='';
+
+  const items=[];
+  if(save.name&&save.name.trim()){
+    items.push({name:save.name,wins:save.wins,championships:save.championships,isMe:true});
+  }
+  save.friends.forEach(f=>{
+    items.push({name:f.name,wins:f.wins||0,championships:f.championships||0,isMe:false});
+  });
+
+  if(items.length===0){
+    box.innerHTML='<div style="text-align:center;color:var(--muted);font-size:.78rem;padding:10px">لا يوجد لاعبون في القائمة حالياً</div>';
+    return;
+  }
+
+  items.forEach(p=>{
+    const row=document.createElement('div');
+    row.className='adm-item';
+    row.innerHTML=`
+      <div>
+        <b>${p.name} ${p.isMe?'(أنت)':''}</b>
+        <div style="font-size:.7rem;color:var(--muted)">🏆 ${p.wins} · 👑 ${p.championships}</div>
+      </div>
+    `;
+    const btn=document.createElement('button');
+    btn.className='del-btn';
+    btn.textContent='🗑️ حذف نهائي';
+    btn.onclick=()=>{
+      if(confirm(`هل أنت متأكد من حذف (${p.name}) نهائياً؟ لن يظهر في المتصدرين ولا عند أي لاعب يفتح رابطك!`)){
+        banPlayerPermanently(p.name);
+        renderAdminPlayersList();
+        if(!$('lbScreen').hidden)renderLeaderboard();
+        if(!save.name){
+          $('adminModal').hidden=true;
+          showScreen('startScreen');
+        }
+      }
+    };
+    row.append(btn);
+    box.append(row);
+  });
+}
 
 function openAdminModal(){
   $('adminPassInput').value='';
@@ -762,17 +879,31 @@ $('unlockAdminBtn').onclick=()=>{
   if($('adminPassInput').value.trim()==='2010'){
     $('adminLockView').hidden=true;
     $('adminPanelView').hidden=false;
+    renderAdminPlayersList();
   }else{
     alert('الرمز غير صحيح!');
   }
 };
 $('admAddCoins').onclick=()=>{save.coins+=2000;persist();alert('تمت إضافة 2000 عملة!')};
-$('admAddWins').onclick=()=>{save.wins+=10;persist();alert('تمت إضافة 10 انتصارات!')};
-$('admAddChamps').onclick=()=>{save.championships+=1;persist();alert('تمت إضافة +1 بطولة!')};
+$('admAddWins').onclick=()=>{save.wins+=10;persist();renderAdminPlayersList();alert('تمت إضافة 10 انتصارات!')};
+$('admAddChamps').onclick=()=>{save.championships+=1;persist();renderAdminPlayersList();alert('تمت إضافة +1 بطولة!')};
 $('admUnlockAll').onclick=()=>{
   save.ownedOutfits=Object.keys(OUTFITS);
   save.ownedWeapons=Object.keys(WEAPONS);
   persist();alert('تم فتح جميع الملابس (10) والأسلحة والدروع (10) مجاناً!');
+};
+$('admClearAllFriends').onclick=()=>{
+  if(save.friends.length===0){alert('القائمة فارغة أصلاً!');return}
+  if(confirm('هل تريد حذف جميع اللاعبين المضافين نهائياً؟')){
+    save.friends.forEach(f=>{
+      if(f&&f.name&&!isBanned(f.name))save.bannedNames.push(f.name);
+    });
+    save.friends=[];
+    persist();
+    renderAdminPlayersList();
+    if(!$('lbScreen').hidden)renderLeaderboard();
+    alert('تم حذف الجميع نهائياً!');
+  }
 };
 
 let gameMode='quick',difficulty='easy',tourneyStage=0,activeStage='ring';
@@ -844,7 +975,6 @@ document.querySelectorAll('[data-diff]').forEach(b=>{
   };
 });
 
-// ================= المتجر (مرتب من 1 للأقوى 10) =================
 let shopTab='outfits';
 function renderShop(){
   const box=$('shopContainer');box.innerHTML='';
@@ -888,12 +1018,22 @@ $('shopBackBtn').onclick=()=>{updateHubInfo();showScreen('hubScreen')};
 $('tabOutfits').onclick=()=>{shopTab='outfits';$('tabOutfits').classList.add('active');$('tabWeapons').classList.remove('active');renderShop()};
 $('tabWeapons').onclick=()=>{shopTab='weapons';$('tabWeapons').classList.add('active');$('tabOutfits').classList.remove('active');renderShop()};
 
+// ================= المتصدرين (لاعبين حقيقيين فقط بدون أي بوتات) =================
 function renderLeaderboard(){
   const list=$('lbList');list.innerHTML='';
-  const all=[
-    {name:save.name+' (أنت)',wins:save.wins,championships:save.championships,me:true},
-    ...save.friends.map(f=>({name:f.name,wins:f.wins||0,championships:f.championships||0,me:false}))
-  ];
+  const all=[];
+  if(save.name&&save.name.trim()){
+    all.push({name:save.name+' (أنت)',wins:save.wins,championships:save.championships,me:true});
+  }
+  save.friends.forEach(f=>{
+    all.push({name:f.name,wins:f.wins||0,championships:f.championships||0,me:false});
+  });
+
+  if(all.length===0){
+    list.innerHTML='<div style="text-align:center;color:var(--muted);padding:20px;font-size:.85rem">لا يوجد متصدرون بعد! العب واجمع انتصارات وشارك رابطك مع أخوياك.</div>';
+    return;
+  }
+
   all.sort((a,b)=>(b.championships-a.championships)||(b.wins-a.wins));
   all.forEach((p,idx)=>{
     const row=document.createElement('div');
@@ -911,7 +1051,12 @@ $('openLbBtn').onclick=()=>{renderLeaderboard();showScreen('lbScreen')};
 $('lbBackBtn').onclick=()=>{updateHubInfo();showScreen('hubScreen')};
 
 $('copyLinkBtn').onclick=()=>{
-  const payload=encodeShare({name:save.name,wins:save.wins,championships:save.championships});
+  const payload=encodeShare({
+    name:save.name,
+    wins:save.wins,
+    championships:save.championships,
+    ban:save.bannedNames
+  });
   const baseUrl=location.href.split('?')[0];
   const shareUrl=`${baseUrl}?p=${payload}`;
   const msg=`تحداني في لعبة فزعة! 🔥\nاللاعب: ${save.name}\n🏆 الانتصارات: ${save.wins}\n👑 البطولات: ${save.championships}\nافتح الرابط عشان أطلع عندك في المتصدرين:\n${shareUrl}`;
@@ -933,7 +1078,12 @@ $('addFriendBtn').onclick=()=>{
     }
     const data=decodeShare(token);
     if(!data.name)throw 0;
-    if(data.name===save.name){alert('هذا رابطك أنت!');return}
+    if(save.name&&normName(data.name)===normName(save.name)){alert('هذا رابطك أنت!');return}
+    if(isBanned(data.name)||BOT_NAMES.includes(data.name)){
+      alert('هذا اللاعب محذوف نهائياً من قائمة المتصدرين ولا يمكن إضافته!');
+      $('friendLinkInput').value='';
+      return;
+    }
     upsertFriend(data);
     $('friendLinkInput').value='';
     renderLeaderboard();
@@ -943,7 +1093,7 @@ $('addFriendBtn').onclick=()=>{
   }
 };
 
-// ================= محرك الحلبة (بدون مطّ + 7 أماكن بتفاصيل وألوان مختلفة) =================
+// ================= محرك الحلبة =================
 const cv=$('arena'),ctx=cv.getContext('2d');
 const W=800,H=420,GROUND=345;
 
@@ -1173,15 +1323,12 @@ function stepFighter(f,dt){
   }
 }
 
-// ================= رسم الخلفيات السبعة بالتفصيل =================
 function drawEnvironment(){
   if(activeStage==='pitch'){
-    // ملعب كرة قدم (كشافات ليلية، مدرجات جماهير، مرميين، عشب مخطط وكرة)
     const sky=ctx.createLinearGradient(0,0,0,GROUND);
     sky.addColorStop(0,'#02131d');sky.addColorStop(0.55,'#064e3b');sky.addColorStop(1,'#059669');
     ctx.fillStyle=sky;ctx.fillRect(0,0,W,GROUND);
 
-    // كشافات الملعب
     [95,705].forEach(lx=>{
       ctx.fillStyle='#64748b';ctx.fillRect(lx-4,65,8,GROUND-65);
       ctx.fillStyle='#f8fafc';ctx.fillRect(lx-18,52,36,16);
@@ -1189,30 +1336,25 @@ function drawEnvironment(){
       ctx.beginPath();ctx.moveTo(lx-18,68);ctx.lineTo(lx+18,68);ctx.lineTo(lx+90,GROUND);ctx.lineTo(lx-90,GROUND);ctx.fill();
     });
 
-    // مدرجات الجماهير ولوحات الإعلانات
     ctx.fillStyle='#0f172a';ctx.fillRect(0,215,W,GROUND-215);
     ctx.fillStyle='#10b981';ctx.fillRect(0,315,W,30);
     ctx.fillStyle='#fff';ctx.font='900 14px system-ui';ctx.textAlign='center';
     ctx.fillText('⚽ فـزعـة أريـنـا · F A Z A H  S T A D I U M ⚽',W/2,335);
 
-    // مرمى يسار ومرمى يمين
     ctx.strokeStyle='#ffffff';ctx.lineWidth=4;
     ctx.strokeRect(20,255,46,90);
     ctx.strokeRect(W-66,255,46,90);
 
-    // عشب الملعب المخطط باللونين الأخضر
     for(let sx=0;sx<W;sx+=80){
       ctx.fillStyle=(sx/80)%2===0?'#15803d':'#16a34a';
       ctx.fillRect(sx,GROUND,80,H-GROUND);
     }
-    // خطوط الملعب البيضاء ودائرة المنتصف
     ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=3;
     ctx.beginPath();ctx.moveTo(0,GROUND+2);ctx.lineTo(W,GROUND+2);ctx.stroke();
     ctx.beginPath();ctx.moveTo(W/2,GROUND);ctx.lineTo(W/2,H);ctx.stroke();
     ctx.beginPath();ctx.ellipse(W/2,GROUND+36,55,16,0,0,Math.PI*2);ctx.stroke();
 
   }else if(activeStage==='farm'){
-    // المزرعة (جو أخضر، شمس، سياج خشبي، نخل وعشب)
     const sky=ctx.createLinearGradient(0,0,0,GROUND);
     sky.addColorStop(0,'#064e3b');sky.addColorStop(0.55,'#15803d');sky.addColorStop(1,'#4ade80');
     ctx.fillStyle=sky;ctx.fillRect(0,0,W,GROUND);
@@ -1244,7 +1386,6 @@ function drawEnvironment(){
     }
 
   }else if(activeStage==='streets'){
-    // الشوارع
     const sky=ctx.createLinearGradient(0,0,0,GROUND);
     sky.addColorStop(0,'#0f172a');sky.addColorStop(0.55,'#7c2d12');sky.addColorStop(1,'#ea580c');
     ctx.fillStyle=sky;ctx.fillRect(0,0,W,GROUND);
@@ -1271,7 +1412,6 @@ function drawEnvironment(){
     for(let rx=25;rx<W;rx+=85)ctx.fillRect(rx,GROUND+34,48,6);
 
   }else if(activeStage==='towers'){
-    // الأبراج
     const sky=ctx.createLinearGradient(0,0,0,GROUND);
     sky.addColorStop(0,'#09061f');sky.addColorStop(0.6,'#1e1b4b');sky.addColorStop(1,'#312e81');
     ctx.fillStyle=sky;ctx.fillRect(0,0,W,GROUND);
@@ -1296,7 +1436,6 @@ function drawEnvironment(){
     for(let gx=0;gx<W;gx+=60){ctx.beginPath();ctx.moveTo(gx,GROUND);ctx.lineTo(gx-25,H);ctx.stroke()}
 
   }else if(activeStage==='skyscraper'){
-    // فوق ناطحة سحاب
     const sky=ctx.createLinearGradient(0,0,0,GROUND);
     sky.addColorStop(0,'#0284c7');sky.addColorStop(0.55,'#0369a1');sky.addColorStop(1,'#bae6fd');
     ctx.fillStyle=sky;ctx.fillRect(0,0,W,GROUND);
@@ -1320,7 +1459,6 @@ function drawEnvironment(){
     ctx.fillText('H',W/2,GROUND+47);
 
   }else if(activeStage==='house'){
-    // البيت
     const wall=ctx.createLinearGradient(0,0,0,GROUND);
     wall.addColorStop(0,'#451a03');wall.addColorStop(0.5,'#78350f');wall.addColorStop(1,'#92400e');
     ctx.fillStyle=wall;ctx.fillRect(0,0,W,GROUND);
@@ -1344,7 +1482,6 @@ function drawEnvironment(){
     ctx.strokeStyle='#fbbf24';ctx.lineWidth=3;ctx.strokeRect(110,GROUND+10,W-220,H-GROUND-18);
 
   }else{
-    // الحلبة
     const bg=ctx.createLinearGradient(0,0,0,GROUND);
     bg.addColorStop(0,'#090204');bg.addColorStop(0.55,'#2a060e');bg.addColorStop(1,'#5c0a16');
     ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
