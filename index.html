@@ -45,19 +45,23 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at top,#280911 
 .mode-card b{font-size:1.05rem;color:#fff}
 .mode-card small{font-size:.75rem;color:var(--muted)}
 
-/* اختيار المقاتلين (10 مقاتلين) */
-.roster-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;width:100%;max-width:820px}
-@media(max-width:600px){.roster-grid{grid-template-columns:repeat(5,1fr);gap:3px}}
-.f-card{background:var(--panel);border:2px solid rgba(255,255,255,.12);border-radius:11px;padding:4px 2px;text-align:center;cursor:pointer;transition:.1s}
+/* اختيار المقاتلين (11 مقاتل) */
+.roster-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;width:100%;max-width:840px}
+@media(max-width:640px){.roster-grid{grid-template-columns:repeat(4,1fr);gap:3px}}
+.f-card{background:var(--panel);border:2px solid rgba(255,255,255,.12);border-radius:11px;padding:4px 2px;text-align:center;cursor:pointer;transition:.1s;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .f-card.active{border-color:var(--glow);background:linear-gradient(180deg,#3b0d18,#19050a);box-shadow:0 0 12px rgba(255,42,75,.45)}
 .f-card.boss-card{border-color:rgba(251,191,36,.4);background:linear-gradient(180deg,#2d0a12,#120306)}
 .f-card.boss-card.active{border-color:var(--gold);box-shadow:0 0 16px rgba(251,191,36,.6)}
-.f-card canvas{width:44px;height:44px;background:rgba(0,0,0,.35);border-radius:8px}
-.f-card b{display:block;font-size:.65rem;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.f-card span{font-size:.53rem;color:var(--gold);display:block}
+.f-card.secret-unlocked{border-color:rgba(244,114,182,.65);background:linear-gradient(180deg,#3b0d28,#160410)}
+.f-card.secret-unlocked.active{border-color:#f472b6;box-shadow:0 0 18px rgba(244,114,182,.75)}
+.f-card.locked-card{border:2px dashed rgba(251,191,36,.45);background:linear-gradient(180deg,#180912,#090306)}
+.lock-box{width:40px;height:40px;border-radius:8px;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;font-size:1.35rem}
+.f-card canvas{width:40px;height:40px;background:rgba(0,0,0,.35);border-radius:8px}
+.f-card b{display:block;font-size:.63rem;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.f-card span{font-size:.52rem;color:var(--gold);display:block}
 
 /* اختيار المكان / الملعب (7 أماكن) */
-.stage-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;width:100%;max-width:820px}
+.stage-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;width:100%;max-width:840px}
 @media(max-width:680px){.stage-grid{grid-template-columns:repeat(4,1fr);gap:4px}}
 .st-card{background:var(--panel);border:2px solid rgba(255,255,255,.14);border-radius:10px;padding:5px 3px;text-align:center;cursor:pointer;transition:.12s}
 .st-card.active{border-color:var(--gold);box-shadow:0 0 14px rgba(251,191,36,.5);transform:translateY(-1px)}
@@ -77,14 +81,21 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at top,#280911 
 .buy-btn.equipped{background:#22c55e;color:#fff}
 .buy-btn.owned{background:#3f3f46;color:#fff}
 
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:14px;z-index:50}
-.modal-box{width:100%;max-width:410px;max-height:90dvh;overflow-y:auto;background:var(--panel);border:2px solid var(--glow);border-radius:20px;padding:16px;text-align:center}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;padding:14px;z-index:50}
+.modal-box{width:100%;max-width:440px;max-height:92dvh;overflow-y:auto;background:var(--panel);border:2px solid var(--glow);border-radius:20px;padding:16px;text-align:center}
 
-/* قائمة الحذف داخل لوحة الأدمن */
-.adm-list{max-height:200px;overflow-y:auto;background:#0c0305;border:1px solid rgba(255,42,75,.35);border-radius:12px;padding:6px;margin:8px 0;text-align:right}
-.adm-item{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.08);font-size:.82rem}
+/* قائمة إدارة اللاعبين داخل لوحة الأدمن */
+.adm-list{max-height:240px;overflow-y:auto;background:#0c0305;border:1px solid rgba(255,42,75,.35);border-radius:12px;padding:6px;margin:8px 0;text-align:right}
+.adm-item{display:flex;flex-direction:column;gap:6px;padding:8px;border-bottom:1px solid rgba(255,255,255,.1);font-size:.82rem}
 .adm-item:last-child{border-bottom:0}
-.del-btn{background:#dc2626;color:#fff;border:0;border-radius:8px;padding:4px 9px;font:800 .74rem system-ui;cursor:pointer}
+.adm-top-row{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.adm-ctrl-row{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.mini-btn{background:#27272a;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:7px;padding:4px 7px;font:800 .7rem system-ui;cursor:pointer}
+.mini-btn:active{transform:scale(.93)}
+.mini-btn.win{border-color:#fbbf24;color:#fde047}
+.mini-btn.champ{border-color:#4ade80;color:#86efac}
+.mini-btn.edit{border-color:#38bdf8;color:#7dd3fc}
+.del-btn{background:#dc2626;color:#fff;border:0;border-radius:8px;padding:4px 8px;font:800 .72rem system-ui;cursor:pointer}
 .del-btn:active{transform:scale(.93)}
 
 /* ساحة القتال + ثيمات الأماكن */
@@ -147,7 +158,7 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at top,#280911 
   <div class="hero-box">
     <div style="font-size:2.6rem;margin-bottom:4px">🥊🔥</div>
     <h1 class="game-logo">فـزعـة</h1>
-    <p class="tagline">10 مقاتلين · 7 أماكن · 10 أسلحة وأطقم أسطورية</p>
+    <p class="tagline">11 مقاتل · 7 أماكن · 10 أسلحة وأطقم أسطورية</p>
     <input class="name-input" id="playerNameInput" maxlength="16" placeholder="اكتب اسمك مرة واحدة ويتسجل...">
     <button class="btn-main" id="enterHubBtn">⚔️ حفظ الاسم والدخول</button>
   </div>
@@ -208,17 +219,17 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at top,#280911 
     <div class="pill">🪙 <span id="selCoins">0</span></div>
   </div>
 
-  <div style="width:100%;max-width:820px">
+  <div style="width:100%;max-width:840px">
     <div style="font-size:.74rem;font-weight:800;color:var(--muted);margin-bottom:2px">1️⃣ مقاتلك:</div>
     <div class="roster-grid" id="p1Roster"></div>
   </div>
 
-  <div id="enemyPickSection" style="width:100%;max-width:820px">
+  <div id="enemyPickSection" style="width:100%;max-width:840px">
     <div style="font-size:.74rem;font-weight:800;color:var(--glow);margin-bottom:2px">2️⃣ خصمك:</div>
     <div class="roster-grid" id="p2Roster"></div>
   </div>
 
-  <div id="stagePickSection" style="width:100%;max-width:820px">
+  <div id="stagePickSection" style="width:100%;max-width:840px">
     <div style="font-size:.74rem;font-weight:800;color:var(--gold);margin-bottom:3px">3️⃣ اختر المكان (7 أماكن):</div>
     <div class="stage-grid" id="stageGrid"></div>
   </div>
@@ -295,6 +306,18 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at top,#280911 
   </div>
 </div>
 
+<!-- نافذة فتح الشخصية السرية 🔒 -->
+<div class="modal-bg" id="secretCharModal" hidden>
+  <div class="modal-box" style="border-color:#fbbf24">
+    <div style="font-size:2.6rem;margin-bottom:6px">🔒✨</div>
+    <h3 style="margin:0 0 6px;color:var(--gold)">شخصية سرية مغلقة</h3>
+    <p style="font-size:.82rem;color:var(--muted);margin:0 0 12px">هذه الشخصية مخفية ومغلقة بالكامل.. أدخل الرمز السري لفتحها:</p>
+    <input class="name-input" id="secretCharPassInput" type="password" inputmode="numeric" placeholder="أدخل الرمز السري...">
+    <button class="btn-main" id="unlockSecretCharBtn">🔓 فتح الشخصية السرية</button>
+    <button class="btn-sub" style="border-color:#52525b" id="closeSecretCharBtn">إلغاء</button>
+  </div>
+</div>
+
 <!-- نافذة الأدمن (الرمز 2010) -->
 <div class="modal-bg" id="adminModal" hidden>
   <div class="modal-box">
@@ -313,10 +336,10 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at top,#280911 
         <button class="btn-sub" style="margin:0" id="admUnlockAll">🔓 فتح الكل</button>
       </div>
 
-      <!-- قسم الحذف النهائي السحابي للأشخاص من المتصدرين -->
+      <!-- قسم التحكم الكامل في انتصارات وبطولات اللاعبين + الحذف -->
       <div style="margin-top:12px;border-top:1px solid rgba(255,42,75,.3);padding-top:10px;text-align:right">
-        <b style="font-size:.84rem;color:var(--glow);display:block;margin-bottom:4px">🗑️ حذف لاعب نهائياً من قاعدة البيانات:</b>
-        <small style="font-size:.7rem;color:var(--muted);display:block;margin-bottom:6px">أي شخص تحذفه هنا ينمسح من السحابة فوراً ويختفي عند كل الجوالات ولا يرجع أبداً!</small>
+        <b style="font-size:.84rem;color:var(--gold);display:block;margin-bottom:3px">👑 التحكم بانتصارات وبطولات اللاعبين:</b>
+        <small style="font-size:.7rem;color:var(--muted);display:block;margin-bottom:6px">عدّل انتصارات 🏆 أو بطولات 👑 أي لاعب أو احذفه نهائياً من السحابة:</small>
         <div class="adm-list" id="adminPlayersList">
           <div style="text-align:center;color:var(--muted);font-size:.78rem;padding:10px">جاري تحميل اللاعبين من السحابة...</div>
         </div>
@@ -335,8 +358,8 @@ const $=id=>document.getElementById(id);
 
 // ================= ربط Firebase السحابي المباشر =================
 const FB_URL='https://fazha-85293-default-rtdb.firebaseio.com';
-const SAVE_KEY='fazah_v9_save';
-const OLD_KEYS=['fazah_v8_save','fazah_v7_save','fazah_v6_save','fazah_v5_save','fazah_v4_save','fazah_v3_save','fazah_save'];
+const SAVE_KEY='fazah_v10_save';
+const OLD_KEYS=['fazah_v9_save','fazah_v8_save','fazah_v7_save','fazah_v6_save','fazah_v5_save','fazah_v4_save','fazah_v3_save','fazah_save'];
 
 function getPlayerKey(name){
   const clean=String(name||'').trim().toLowerCase().replace(/[.#$\[\]\/\\]/g,'_');
@@ -367,18 +390,23 @@ function loadSave(){
     hero:'fuad',enemy:'shawli',stage:'ring',
     outfit:'default',weapon:'none',
     ownedOutfits:['default'],ownedWeapons:['none'],
-    playerId:''
+    playerId:'',
+    bashooriUnlocked:false
   };
   if(!data)return base;
+  const unlocked=Boolean(data.bashooriUnlocked);
   return{
     ...base,
     ...data,
+    hero:(data.hero==='bashoori'&&!unlocked)?'fuad':(data.hero||'fuad'),
+    enemy:(data.enemy==='bashoori'&&!unlocked)?'shawli':(data.enemy||'shawli'),
     coins:Number(data.coins)||200,
     wins:Number(data.wins)||0,
     championships:Number(data.championships)||0,
     ownedOutfits:Array.isArray(data.ownedOutfits)&&data.ownedOutfits.length?data.ownedOutfits:['default'],
     ownedWeapons:Array.isArray(data.ownedWeapons)&&data.ownedWeapons.length?data.ownedWeapons:['none'],
-    playerId:data.playerId||(data.name?getPlayerKey(data.name):'')
+    playerId:data.playerId||(data.name?getPlayerKey(data.name):''),
+    bashooriUnlocked:unlocked
   };
 }
 
@@ -404,6 +432,18 @@ async function syncMyScoreToCloud(){
         localStorage.setItem(SAVE_KEY,JSON.stringify(save));
         alert('تم حذف اسمك من قائمة المتصدرين بواسطة الأدمن!');
         showScreen('startScreen');
+        return;
+      }
+    }
+
+    const meRes=await fetch(`${FB_URL}/fazah_players/${key}.json`);
+    if(meRes.ok){
+      const cloudMe=await meRes.json();
+      if(cloudMe&&typeof cloudMe==='object'&&!cloudMe.error&&cloudMe.adminOverride){
+        save.wins=Number(cloudMe.wins)||0;
+        save.championships=Number(cloudMe.championships)||0;
+        localStorage.setItem(SAVE_KEY,JSON.stringify(save));
+        persist(false);
         return;
       }
     }
@@ -448,6 +488,15 @@ async function fetchCloudLeaderboard(){
       return[];
     }
 
+    if(save.playerId&&pData[save.playerId]){
+      const me=pData[save.playerId];
+      if(me&&typeof me==='object'&&!me.error){
+        save.wins=Number(me.wins)||0;
+        save.championships=Number(me.championships)||0;
+        persist(false);
+      }
+    }
+
     cloudPlayers=Object.entries(pData)
       .filter(([k,v])=>v&&typeof v==='object'&&v.name&&!isRealBan(cloudBanned[k]))
       .map(([k,v])=>({
@@ -462,6 +511,31 @@ async function fetchCloudLeaderboard(){
   }catch(e){
     if(statusEl)statusEl.textContent='⚠️ تعذر الاتصال بالإنترنت، يتم عرض بياناتك المحلية';
     return cloudPlayers;
+  }
+}
+
+async function updateCloudPlayerStats(playerObj,newWins,newChamps){
+  if(!playerObj||!playerObj.id)return;
+  const w=Math.max(0,Math.floor(Number(newWins)||0));
+  const c=Math.max(0,Math.floor(Number(newChamps)||0));
+  try{
+    await fetch(`${FB_URL}/fazah_players/${playerObj.id}.json`,{
+      method:'PATCH',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        wins:w,
+        championships:c,
+        adminOverride:true,
+        updatedAt:Date.now()
+      })
+    });
+    if(save.playerId===playerObj.id){
+      save.wins=w;
+      save.championships=c;
+      persist(false);
+    }
+  }catch(e){
+    alert('تعذر التعديل في السحابة، تأكد من الإنترنت.');
   }
 }
 
@@ -560,7 +634,8 @@ const FIGHTERS={
   shawli:{name:'استاذ شاولي مصري',tag:'هيبة المعلم',hp:118,spd:300,jmp:675,pwr:1.15,skin:'#e0b184',shirt:'#18181b',pants:'#09090b',head:'shades',col:'#fbbf24'},
   ghafouri:{name:'استاذ غفوري دب',tag:'وزن ثقيل',hp:145,spd:235,jmp:590,pwr:1.25,skin:'#deb086',shirt:'#b91c1c',pants:'#1f2937',head:'big',col:'#ef4444'},
   dino:{name:'ديناصور 🦕 قوي',tag:'وحش كاسر',hp:160,spd:270,jmp:650,pwr:1.35,skin:'#15803d',shirt:'#166534',pants:'#14532d',head:'dino',col:'#22c55e'},
-  nif:{name:'البيق بوس N I F ☠️',tag:'أقوى شخصية 🔥',hp:200,spd:355,jmp:740,pwr:1.55,skin:'#e5b88f',shirt:'#09090b',pants:'#000000',head:'boss',col:'#fbbf24',isBoss:true}
+  nif:{name:'البيق بوس N I F ☠️',tag:'زعيم الحلبة 🔥',hp:200,spd:355,jmp:740,pwr:1.55,skin:'#e5b88f',shirt:'#09090b',pants:'#000000',head:'boss',col:'#fbbf24',isBoss:true},
+  bashoori:{name:'بشوري 💖👑',tag:'أقوى مقاتلة في اللعبة ✨',hp:240,spd:375,jmp:765,pwr:1.80,skin:'#f6d2bd',shirt:'#ec4899',pants:'#be185d',head:'bashoori',col:'#f472b6',isSecret:true}
 };
 
 const OUTFITS={
@@ -619,14 +694,15 @@ function drawFighter(c,fKey,x,y,dir,state,t,blocking,outfitKey='default',weaponK
   c.fillStyle='rgba(0,0,0,.45)';
   c.beginPath();c.ellipse(0,0,f.isBoss?34:28,8,0,0,Math.PI*2);c.fill();
 
-  const auraCol=f.isBoss?'#fbbf24':out.aura;
+  const auraCol=f.head==='bashoori'?'#f472b6':f.isBoss?'#fbbf24':out.aura;
   if(auraCol){
-    c.strokeStyle=auraCol;c.lineWidth=f.isBoss?3:2;c.globalAlpha=.4+Math.sin(t*7)*.18;
+    c.strokeStyle=auraCol;c.lineWidth=(f.isBoss||f.head==='bashoori')?3:2;c.globalAlpha=.45+Math.sin(t*7)*.2;
     c.beginPath();c.ellipse(0,-54,f.isBoss?32:28,f.isBoss?58:54,0,0,Math.PI*2);c.stroke();
     c.globalAlpha=1;
   }
 
   const isHeavy=f.head==='potato'||f.head==='big'||f.head==='dino';
+  const isGirl=f.head==='bashoori';
   const bob=state==='idle'?Math.sin(t*7)*2.5:state==='walk'?Math.abs(Math.sin(t*14))*4.5:0;
   const shakeX=state==='hurt'?Math.sin(t*45)*5:0;
   c.translate(shakeX,-bob);
@@ -639,21 +715,43 @@ function drawFighter(c,fKey,x,y,dir,state,t,blocking,outfitKey='default',weaponK
     c.beginPath();c.moveTo(-14,-45);c.lineTo(-42,-32);c.lineTo(-14,-28);c.fill();
   }
 
+  // شعر بشوري الطويل المموج من الخلف
+  if(isGirl){
+    const hairWave=Math.sin(t*6)*3;
+    c.fillStyle='#2b140d';
+    c.beginPath();
+    c.moveTo(-8,-108);
+    c.quadraticCurveTo(-28,-85,-24+hairWave,-44);
+    c.quadraticCurveTo(-14,-38,-6,-48);
+    c.closePath();
+    c.fill();
+  }
+
   const leg=state==='walk'?Math.sin(t*14)*13:0;
   const kick=state==='kick'?38:0;
-  c.strokeStyle=pantsCol;c.lineWidth=isHeavy?12:9;c.lineCap='round';
+  c.strokeStyle=isGirl?f.skin:pantsCol;c.lineWidth=isHeavy?12:isGirl?7.5:9;c.lineCap='round';
   c.beginPath();c.moveTo(-6,-38);c.lineTo(-10-leg,-4);c.stroke();
   c.beginPath();c.moveTo(6,-38);
   if(kick>0)c.lineTo(24+kick,-46);else c.lineTo(10+leg,-4);
   c.stroke();
 
-  c.fillStyle='#111';
+  c.fillStyle=isGirl?'#db2777':'#111';
   if(kick>0){c.beginPath();c.ellipse(28+kick,-46,10,6,0,0,Math.PI*2);c.fill()}
   else{c.beginPath();c.ellipse(12+leg,-3,9,5,0,0,Math.PI*2);c.fill()}
 
-  const bodyW=f.head==='big'?48:isHeavy?42:f.isBoss?38:32;
+  const bodyW=f.head==='big'?48:isHeavy?42:f.isBoss?38:isGirl?26:32;
   c.fillStyle=shirtCol;
-  if(out.style==='thobe'){
+  if(isGirl&&out.style==='basic'){
+    // فستان بشوري الملكي الأنيق
+    c.beginPath();
+    c.moveTo(-12,-78);c.lineTo(12,-78);
+    c.lineTo(21,-30);c.lineTo(-21,-30);
+    c.closePath();
+    c.fill();
+    c.strokeStyle='#fde047';c.lineWidth=2;
+    c.beginPath();c.moveTo(-13,-56);c.lineTo(13,-56);c.stroke();
+    c.fillStyle='#fde047';c.beginPath();c.arc(2,-56,3.5,0,Math.PI*2);c.fill();
+  }else if(out.style==='thobe'){
     c.beginPath();c.roundRect(-bodyW/2,-78,bodyW,66,8);c.fill();
     c.strokeStyle='#cbd5e1';c.lineWidth=1.5;c.strokeRect(-bodyW/2,-78,bodyW,66);
   }else if(out.style==='wrestler'){
@@ -700,7 +798,7 @@ function drawFighter(c,fKey,x,y,dir,state,t,blocking,outfitKey='default',weaponK
     c.beginPath();c.moveTo(10,hy+2);c.lineTo(13,hy+8);c.lineTo(16,hy+2);c.fill();
     c.beginPath();c.moveTo(16,hy+2);c.lineTo(19,hy+8);c.lineTo(22,hy+2);c.fill();
   }else{
-    c.fillStyle=f.skin;c.beginPath();c.arc(0,hy,f.head==='big'?18:16,0,Math.PI*2);c.fill();
+    c.fillStyle=f.skin;c.beginPath();c.arc(0,hy,f.head==='big'?18:isGirl?15:16,0,Math.PI*2);c.fill();
   }
 
   if(out.style==='thobe'){
@@ -711,6 +809,20 @@ function drawFighter(c,fKey,x,y,dir,state,t,blocking,outfitKey='default',weaponK
   }else if(out.style==='samurai'){
     c.fillStyle='#991b1b';c.beginPath();c.arc(0,hy-6,18,Math.PI,0);c.fill();
     c.fillStyle='#fbbf24';c.beginPath();c.moveTo(4,hy-14);c.lineTo(16,hy-26);c.lineTo(8,hy-12);c.fill();
+  }else if(f.head==='bashoori'){
+    // شعر أمامي أنيق + تاج ذهبي + رموش ووجنتان ورديتان
+    c.fillStyle='#2b140d';
+    c.beginPath();c.arc(-1,hy-4,15.5,Math.PI*0.85,Math.PI*2.05);c.fill();
+    // تاج الأميرة الذهبي
+    c.fillStyle='#fde047';
+    c.beginPath();
+    c.moveTo(-9,hy-15);c.lineTo(-6,hy-23);c.lineTo(0,hy-17);c.lineTo(6,hy-23);c.lineTo(9,hy-15);
+    c.closePath();c.fill();
+    // وجنة وردية وابتسامة
+    c.fillStyle='rgba(244,114,182,.55)';
+    c.beginPath();c.arc(6,hy+2,3.4,0,Math.PI*2);c.fill();
+    c.strokeStyle='#be185d';c.lineWidth=1.6;
+    c.beginPath();c.arc(8,hy+4,3.5,0.1,Math.PI*0.8);c.stroke();
   }else if(f.head==='cross'){
     c.fillStyle='#fff';c.beginPath();c.moveTo(-17,hy-12);c.lineTo(17,hy-12);c.lineTo(19,hy+12);c.lineTo(-20,hy+14);c.fill();
     c.fillStyle='#111';c.fillRect(-15,hy-14,30,4);
@@ -743,11 +855,14 @@ function drawFighter(c,fKey,x,y,dir,state,t,blocking,outfitKey='default',weaponK
 
   if(!['shades','glasses','cross','boss'].includes(f.head)||out.style==='thobe'){
     c.fillStyle=f.head==='dino'?'#facc15':'#111';
-    c.beginPath();c.arc(7,hy-4,2.8,0,Math.PI*2);c.fill();
+    c.beginPath();c.arc(7,hy-4,isGirl?3.1:2.8,0,Math.PI*2);c.fill();
+    if(isGirl){
+      c.fillStyle='#fff';c.beginPath();c.arc(8,hy-5,1.1,0,Math.PI*2);c.fill();
+    }
   }
 
   const punch=state==='punch'?34:state==='super'?38:0;
-  c.strokeStyle=f.skin;c.lineWidth=isHeavy?10:8;c.lineCap='round';
+  c.strokeStyle=f.skin;c.lineWidth=isHeavy?10:isGirl?6.5:8;c.lineCap='round';
   let handX=22,handY=-68;
   c.beginPath();
   if(blocking){
@@ -793,11 +908,11 @@ function drawFighter(c,fKey,x,y,dir,state,t,blocking,outfitKey='default',weaponK
     c.restore();
   }
 
-  c.fillStyle=state==='super'?f.col:(f.isBoss?'#fbbf24':'#dc2626');
+  c.fillStyle=state==='super'?f.col:(isGirl?'#f472b6':f.isBoss?'#fbbf24':'#dc2626');
   c.beginPath();c.arc(handX,handY,7.5,0,Math.PI*2);c.fill();
 
   if(blocking){
-    c.strokeStyle=(wep.kind==='shield'||wep.kind==='boss_set')?'#38bdf8':'#ff2a4b';
+    c.strokeStyle=(wep.kind==='shield'||wep.kind==='boss_set')?'#38bdf8':isGirl?'#f472b6':'#ff2a4b';
     c.lineWidth=3.5;
     c.beginPath();c.arc(16,-70,36,-0.9,0.9);c.stroke();
   }
@@ -814,7 +929,8 @@ function showScreen(id){
 
 function updateHubInfo(){
   $('hubPlayerName').textContent=save.name;
-  $('curHeroLabel').textContent=(FIGHTERS[save.hero]||FIGHTERS.fuad).name;
+  const hObj=FIGHTERS[save.hero]||FIGHTERS.fuad;
+  $('curHeroLabel').textContent=(hObj.isSecret&&!save.bashooriUnlocked)?'فواد الاحول':hObj.name;
   $('curOutfitLabel').textContent=(OUTFITS[save.outfit]||OUTFITS.default).name;
   $('curWepLabel').textContent=(WEAPONS[save.weapon]||WEAPONS.none).name;
 }
@@ -864,7 +980,30 @@ $('backToStartBtn').onclick=()=>{
   showScreen('startScreen');
 };
 
-// ================= لوحة الأدمن + الحذف السحابي النهائي =================
+// ================= نافذة فتح الشخصية السرية 🔒 (الرمز 2010131) =================
+let pendingSecretTarget='hero';
+function openSecretCharModal(target){
+  pendingSecretTarget=target||'hero';
+  $('secretCharPassInput').value='';
+  $('secretCharModal').hidden=false;
+  setTimeout(()=>$('secretCharPassInput').focus(),60);
+}
+$('closeSecretCharBtn').onclick=()=>$('secretCharModal').hidden=true;
+$('unlockSecretCharBtn').onclick=()=>{
+  if($('secretCharPassInput').value.trim()==='2010131'){
+    save.bashooriUnlocked=true;
+    if(pendingSecretTarget==='enemy')save.enemy='bashoori';
+    else save.hero='bashoori';
+    persist(false);
+    $('secretCharModal').hidden=true;
+    renderRosters();
+    alert('💖👑 تم فتح الشخصية السرية (بشوري) بنجاح! أقوى مقاتلة في اللعبة الآن جاهزة للقتال!');
+  }else{
+    alert('الرمز السري غير صحيح! الشخصية ستبقى مغلقة 🔒');
+  }
+};
+
+// ================= لوحة الأدمن + التحكم الكامل بالانتصارات والبطولات =================
 async function renderAdminPlayersList(){
   const box=$('adminPlayersList');
   if(!box)return;
@@ -884,19 +1023,23 @@ async function renderAdminPlayersList(){
     const isMe=save.playerId&&p.id===save.playerId;
     const row=document.createElement('div');
     row.className='adm-item';
-    row.innerHTML=`
+
+    const topRow=document.createElement('div');
+    topRow.className='adm-top-row';
+    topRow.innerHTML=`
       <div>
         <b>${p.name} ${isMe?'(أنت)':''}</b>
-        <div style="font-size:.7rem;color:var(--muted)">🏆 ${p.wins} · 👑 ${p.championships}</div>
+        <div style="font-size:.74rem;color:#fde047;margin-top:2px">🏆 ${p.wins} انتصار · 👑 ${p.championships} بطولة</div>
       </div>
     `;
-    const btn=document.createElement('button');
-    btn.className='del-btn';
-    btn.textContent='🗑️ حذف نهائي';
-    btn.onclick=async()=>{
+
+    const delBtn=document.createElement('button');
+    delBtn.className='del-btn';
+    delBtn.textContent='🗑️ حذف';
+    delBtn.onclick=async()=>{
       if(confirm(`هل أنت متأكد من حذف (${p.name}) نهائياً من قاعدة البيانات؟ سيختفي عند كل الجوالات ولا يرجع أبداً!`)){
-        btn.disabled=true;
-        btn.textContent='جاري الحذف...';
+        delBtn.disabled=true;
+        delBtn.textContent='...';
         await banAndDeleteCloudPlayer(p);
         await renderAdminPlayersList();
         if(!$('lbScreen').hidden)renderLeaderboard();
@@ -906,7 +1049,39 @@ async function renderAdminPlayersList(){
         }
       }
     };
-    row.append(btn);
+    topRow.append(delBtn);
+
+    const ctrlRow=document.createElement('div');
+    ctrlRow.className='adm-ctrl-row';
+
+    const mkCtrl=(txt,cls,fn)=>{
+      const b=document.createElement('button');
+      b.className='mini-btn '+cls;
+      b.textContent=txt;
+      b.onclick=async()=>{
+        b.disabled=true;
+        await fn();
+        await renderAdminPlayersList();
+        if(!$('lbScreen').hidden)renderLeaderboard();
+      };
+      return b;
+    };
+
+    ctrlRow.append(
+      mkCtrl('+1 🏆','win',()=>updateCloudPlayerStats(p,p.wins+1,p.championships)),
+      mkCtrl('-1 🏆','win',()=>updateCloudPlayerStats(p,Math.max(0,p.wins-1),p.championships)),
+      mkCtrl('+1 👑','champ',()=>updateCloudPlayerStats(p,p.wins,p.championships+1)),
+      mkCtrl('-1 👑','champ',()=>updateCloudPlayerStats(p,p.wins,Math.max(0,p.championships-1))),
+      mkCtrl('✏️ رقم محدد','edit',async()=>{
+        const wIn=prompt(`أدخل عدد الانتصارات الجديد للاعب (${p.name}):`,String(p.wins));
+        if(wIn===null)return;
+        const cIn=prompt(`أدخل عدد البطولات الجديد للاعب (${p.name}):`,String(p.championships));
+        if(cIn===null)return;
+        await updateCloudPlayerStats(p,wIn,cIn);
+      })
+    );
+
+    row.append(topRow,ctrlRow);
     box.append(row);
   });
 }
@@ -982,9 +1157,23 @@ function renderRosters(){
   const build=(containerId,isEnemy)=>{
     const box=$(containerId);box.innerHTML='';
     Object.entries(FIGHTERS).forEach(([k,f])=>{
-      const active=isEnemy?(save.enemy===k):(save.hero===k);
+      const isLockedSecret=Boolean(f.isSecret&&!save.bashooriUnlocked);
       const card=document.createElement('div');
-      card.className='f-card'+(f.isBoss?' boss-card':'')+(active?' active':'');
+
+      if(isLockedSecret){
+        card.className='f-card locked-card';
+        card.innerHTML=`
+          <div class="lock-box">🔒</div>
+          <b style="color:#fbbf24">مغلق</b>
+          <span>أدخل الرمز السري</span>
+        `;
+        card.onclick=()=>openSecretCharModal(isEnemy?'enemy':'hero');
+        box.append(card);
+        return;
+      }
+
+      const active=isEnemy?(save.enemy===k):(save.hero===k);
+      card.className='f-card'+(f.isBoss?' boss-card':'')+(f.isSecret?' secret-unlocked':'')+(active?' active':'');
       const cvs=document.createElement('canvas');cvs.width=110;cvs.height=110;
       drawFighter(cvs.getContext('2d'),k,52,102,1,'idle',0,false,isEnemy?'default':save.outfit,isEnemy?'none':save.weapon);
       const b=document.createElement('b');b.textContent=f.name;
@@ -1143,7 +1332,7 @@ let p1,p2,projs=[],parts=[],round=1,w1=0,w2=0,rState='stop',rTimer=0,shake=0,slo
 const keys={left:false,right:false};
 
 function mkFighter(key,x,dir,isAI,outfit,weapon){
-  const b=FIGHTERS[key];
+  const b=FIGHTERS[key]||FIGHTERS.fuad;
   const out=OUTFITS[outfit]||OUTFITS.default;
   const totalHp=b.hp+(out.hpBonus||0);
   return{key,b,x,y:GROUND,vx:0,vy:0,dir,isAI,outfit,weapon,hp:totalHp,maxHp:totalHp,super:0,state:'idle',stT:0,combo:0,cWin:0,hit:false,aiT:0,aiBlk:false};
@@ -1155,7 +1344,9 @@ $('launchFightBtn').onclick=()=>{
 };
 
 function startMatch(){
-  const enemyKey=gameMode==='tourney'?tourneyOrder[tourneyStage]:save.enemy;
+  const heroKey=(save.hero==='bashoori'&&!save.bashooriUnlocked)?'fuad':save.hero;
+  const safeEnemy=(save.enemy==='bashoori'&&!save.bashooriUnlocked)?'shawli':save.enemy;
+  const enemyKey=gameMode==='tourney'?tourneyOrder[tourneyStage]:safeEnemy;
   if(gameMode==='tourney'){
     const keysList=Object.keys(STAGES);
     let pick=keysList[Math.floor(Math.random()*keysList.length)];
@@ -1166,7 +1357,7 @@ function startMatch(){
   }else{
     activeStage=save.stage||'ring';
   }
-  p1=mkFighter(save.hero,210,1,false,save.outfit,save.weapon);
+  p1=mkFighter(heroKey,210,1,false,save.outfit,save.weapon);
   p2=mkFighter(enemyKey,590,-1,true,'default',enemyKey==='nif'?'nifblade':'none');
   round=1;w1=0;w2=0;
   resetRound();
@@ -1531,7 +1722,7 @@ function drawHUD(){
     const w=310,h=20;
     ctx.fillStyle='rgba(0,0,0,.78)';ctx.beginPath();ctx.roundRect(x-3,14,w+6,h+6,7);ctx.fill();
     const r=f.hp/f.maxHp;
-    ctx.fillStyle=f.b.isBoss?'#fbbf24':r>0.5?'#ef4444':r>0.25?'#f59e0b':'#991b1b';
+    ctx.fillStyle=f.b.isSecret?'#f472b6':f.b.isBoss?'#fbbf24':r>0.5?'#ef4444':r>0.25?'#f59e0b':'#991b1b';
     const fw=w*r;
     ctx.beginPath();ctx.roundRect(right?x+(w-fw):x,17,fw,h,5);ctx.fill();
 
