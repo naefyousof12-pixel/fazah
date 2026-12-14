@@ -81,7 +81,7 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at top,#280911 
 .modal-box{width:100%;max-width:410px;max-height:90dvh;overflow-y:auto;background:var(--panel);border:2px solid var(--glow);border-radius:20px;padding:16px;text-align:center}
 
 /* قائمة الحذف داخل لوحة الأدمن */
-.adm-list{max-height:185px;overflow-y:auto;background:#0c0305;border:1px solid rgba(255,42,75,.35);border-radius:12px;padding:6px;margin:8px 0;text-align:right}
+.adm-list{max-height:200px;overflow-y:auto;background:#0c0305;border:1px solid rgba(255,42,75,.35);border-radius:12px;padding:6px;margin:8px 0;text-align:right}
 .adm-item{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.08);font-size:.82rem}
 .adm-item:last-child{border-bottom:0}
 .del-btn{background:#dc2626;color:#fff;border:0;border-radius:8px;padding:4px 9px;font:800 .74rem system-ui;cursor:pointer}
@@ -152,7 +152,7 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at top,#280911 
     <button class="btn-main" id="enterHubBtn">⚔️ حفظ الاسم والدخول</button>
   </div>
 
-  <div style="font-size:.75rem;color:var(--muted)">اسمك وانتصاراتك وبطولاتك تنحفظ تلقائياً في جهازك</div>
+  <div style="font-size:.75rem;color:var(--muted)">اسمك وانتصاراتك وبطولاتك تنحفظ تلقائياً في السحابة وتظهر للجميع</div>
 </div>
 
 <!-- 2. اللوبي الرئيسي -->
@@ -192,8 +192,8 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at top,#280911 
     </div>
     <div class="mode-card" id="openLbBtn">
       <div class="ico">📊</div>
-      <b>المتصدرين</b>
-      <small>اللاعبين الحقيقيين فقط · شارك رابطك مع أخوياك</small>
+      <b>المتصدرين 🌐</b>
+      <small>تحديث مباشر وتلقائي لكل العيال</small>
     </div>
   </div>
 
@@ -248,21 +248,17 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at top,#280911 
   <div class="shop-list" id="shopContainer"></div>
 </div>
 
-<!-- 5. شاشة المتصدرين -->
+<!-- 5. شاشة المتصدرين المباشرة (Firebase) -->
 <div class="screen" id="lbScreen" hidden>
   <div class="top-header">
     <button class="icon-btn" id="lbBackBtn">🔙 رجوع</button>
-    <b style="color:var(--gold)">🏆 المتصدرين</b>
-    <div class="pill">🏆 <span id="lbMyWins">0</span> · 👑 <span id="lbMyChamps">0</span></div>
+    <b style="color:var(--gold)">🏆 المتصدرين (مباشر 🌐)</b>
+    <button class="icon-btn" id="refreshLbBtn" style="padding:5px 10px;font-size:.82rem">🔄 تحديث</button>
   </div>
 
-  <div style="width:100%;max-width:540px;background:var(--panel);border:1px solid rgba(255,42,75,.4);border-radius:16px;padding:12px">
-    <div style="font-size:.82rem;color:var(--muted);margin-bottom:8px">انسخ رابطك وأرسله لخويك، وإذا أرسل لك رابطه افتحه أو الصقه هنا عشان ينضاف في قائمتك:</div>
-    <button class="buy-btn" id="copyLinkBtn" style="margin-bottom:8px;padding:9px;font-size:.85rem">🔗 انسخ رابط انتصاراتي وبطولاتي للمشاركة</button>
-    <div style="display:flex;gap:6px">
-      <input class="name-input" id="friendLinkInput" style="margin:0;padding:8px;font-size:.8rem" placeholder="الصق رابط أو كود خويك هنا...">
-      <button class="icon-btn" id="addFriendBtn" style="background:var(--red)">إضافة</button>
-    </div>
+  <div style="width:100%;max-width:540px;background:var(--panel);border:1px solid rgba(255,42,75,.4);border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px">
+    <div style="font-size:.78rem;color:var(--muted)" id="cloudStatusText">🟢 متصل بالسحابة · أي لاعب يفوز ينزل هنا تلقائياً</div>
+    <button class="buy-btn" id="copyGameUrlBtn" style="width:auto;padding:7px 11px;margin:0;white-space:nowrap">🔗 نسخ رابط اللعبة</button>
   </div>
 
   <div style="width:100%;max-width:540px;flex:1;display:flex;flex-direction:column;overflow:hidden;margin-top:6px">
@@ -317,12 +313,14 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at top,#280911 
         <button class="btn-sub" style="margin:0" id="admUnlockAll">🔓 فتح الكل</button>
       </div>
 
-      <!-- قسم الحذف النهائي للأشخاص من المتصدرين -->
+      <!-- قسم الحذف النهائي السحابي للأشخاص من المتصدرين -->
       <div style="margin-top:12px;border-top:1px solid rgba(255,42,75,.3);padding-top:10px;text-align:right">
-        <b style="font-size:.84rem;color:var(--glow);display:block;margin-bottom:4px">🗑️ حذف لاعب نهائياً من المتصدرين:</b>
-        <small style="font-size:.7rem;color:var(--muted);display:block;margin-bottom:6px">أي لاعب تحذفه هنا ينحذف نهائياً من قائمة المتصدرين، ولما تنسخ رابطك وترسله لأخوياك ينحذف عندهم تلقائياً ولا يرجع!</small>
-        <div class="adm-list" id="adminPlayersList"></div>
-        <button class="btn-sub" style="background:#7f1d1d;border-color:#ef4444;font-size:.78rem;padding:7px" id="admClearAllFriends">⚠️ حذف كل اللاعبين المضافين نهائياً</button>
+        <b style="font-size:.84rem;color:var(--glow);display:block;margin-bottom:4px">🗑️ حذف لاعب نهائياً من قاعدة البيانات:</b>
+        <small style="font-size:.7rem;color:var(--muted);display:block;margin-bottom:6px">أي شخص تحذفه هنا ينمسح من السحابة فوراً ويختفي عند كل الجوالات ولا يرجع أبداً!</small>
+        <div class="adm-list" id="adminPlayersList">
+          <div style="text-align:center;color:var(--muted);font-size:.78rem;padding:10px">جاري تحميل اللاعبين من السحابة...</div>
+        </div>
+        <button class="btn-sub" style="background:#7f1d1d;border-color:#ef4444;font-size:.78rem;padding:7px" id="admClearAllCloud">⚠️ مسح جميع المتصدرين من السحابة نهائياً</button>
       </div>
     </div>
     <button class="btn-sub" style="margin-top:10px;border-color:#52525b" id="closeAdminBtn">إغلاق</button>
@@ -332,14 +330,19 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at top,#280911 
 <script>
 const $=id=>document.getElementById(id);
 
-const SAVE_KEY='fazah_v7_save';
-const OLD_KEYS=['fazah_v6_save','fazah_v5_save','fazah_v4_save','fazah_v3_save','fazah_save'];
+// ================= ربط Firebase السحابي المباشر =================
+const FB_URL='https://fazha-85293-default-rtdb.firebaseio.com';
+const SAVE_KEY='fazah_v8_save';
+const OLD_KEYS=['fazah_v7_save','fazah_v6_save','fazah_v5_save','fazah_v4_save','fazah_v3_save','fazah_save'];
 
-// الأسماء الوهمية القديمة التي يتم تنظيفها تلقائياً حتى لا تظهر لأي لاعب
-const BOT_NAMES=['البيق بوس N I F ☠️','استاذ شاولي مصري','عبد العزيز دافور'];
-
-function normName(n){
-  return String(n||'').trim().toLowerCase();
+function getPlayerKey(name){
+  const clean=String(name||'').trim().toLowerCase().replace(/[.#$\[\]\/\\]/g,'_');
+  let hash=0;
+  for(let i=0;i<clean.length;i++){
+    hash=((hash<<5)-hash)+clean.charCodeAt(i);
+    hash|=0;
+  }
+  return 'p_'+Math.abs(hash).toString(36)+'_'+encodeURIComponent(clean).replace(/%/g,'').slice(0,20);
 }
 
 function loadSave(){
@@ -357,19 +360,9 @@ function loadSave(){
     hero:'fuad',enemy:'shawli',stage:'ring',
     outfit:'default',weapon:'none',
     ownedOutfits:['default'],ownedWeapons:['none'],
-    friends:[],
-    bannedNames:[]
+    playerId:''
   };
   if(!data)return base;
-
-  const banned=Array.isArray(data.bannedNames)?data.bannedNames:[];
-  const cleanFriends=(Array.isArray(data.friends)?data.friends:[]).filter(f=>{
-    if(!f||!f.name)return false;
-    if(BOT_NAMES.includes(f.name))return false;
-    if(banned.some(b=>normName(b)===normName(f.name)))return false;
-    return true;
-  });
-
   return{
     ...base,
     ...data,
@@ -378,20 +371,115 @@ function loadSave(){
     championships:Number(data.championships)||0,
     ownedOutfits:Array.isArray(data.ownedOutfits)&&data.ownedOutfits.length?data.ownedOutfits:['default'],
     ownedWeapons:Array.isArray(data.ownedWeapons)&&data.ownedWeapons.length?data.ownedWeapons:['none'],
-    friends:cleanFriends,
-    bannedNames:banned
+    playerId:data.playerId||(data.name?getPlayerKey(data.name):'')
   };
 }
 
 let save=loadSave();
+let cloudPlayers=[];
+let cloudBanned={};
 
-function persist(){
-  // التأكد دائماً أن المحظورين والوهميين غير موجودين في القائمة
-  save.friends=save.friends.filter(f=>
-    f&&f.name&&
-    !BOT_NAMES.includes(f.name)&&
-    !save.bannedNames.some(b=>normName(b)===normName(f.name))
-  );
+async function syncMyScoreToCloud(){
+  if(!save.name||!save.name.trim())return;
+  const key=save.playerId||getPlayerKey(save.name);
+  save.playerId=key;
+  localStorage.setItem(SAVE_KEY,JSON.stringify(save));
+
+  try{
+    // التحقق أولاً إذا كان الاسم محظوراً من الأدمن
+    const banRes=await fetch(`${FB_URL}/fazah_banned/${key}.json`);
+    const isBanned=await banRes.json();
+    if(isBanned){
+      save.name='';
+      save.wins=0;
+      save.championships=0;
+      save.playerId='';
+      localStorage.setItem(SAVE_KEY,JSON.stringify(save));
+      alert('تم حذف اسمك من قائمة المتصدرين بواسطة الأدمن!');
+      showScreen('startScreen');
+      return;
+    }
+
+    await fetch(`${FB_URL}/fazah_players/${key}.json`,{
+      method:'PUT',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        id:key,
+        name:save.name.trim(),
+        wins:Number(save.wins)||0,
+        championships:Number(save.championships)||0,
+        updatedAt:Date.now()
+      })
+    });
+  }catch(e){}
+}
+
+async function fetchCloudLeaderboard(){
+  const statusEl=$('cloudStatusText');
+  if(statusEl)statusEl.textContent='🔄 جاري جلب أحدث النتائج من السحابة...';
+  try{
+    const [pRes,bRes]=await Promise.all([
+      fetch(`${FB_URL}/fazah_players.json`),
+      fetch(`${FB_URL}/fazah_banned.json`)
+    ]);
+    const pData=(await pRes.json())||{};
+    const bData=(await bRes.json())||{};
+    cloudBanned=bData;
+
+    // إذا تم حظر اللاعب الحالي من الأدمن يمسح بياناته فوراً
+    if(save.playerId&&cloudBanned[save.playerId]){
+      save.name='';
+      save.wins=0;
+      save.championships=0;
+      save.playerId='';
+      localStorage.setItem(SAVE_KEY,JSON.stringify(save));
+      showScreen('startScreen');
+      return[];
+    }
+
+    cloudPlayers=Object.entries(pData)
+      .filter(([k,v])=>v&&v.name&&!cloudBanned[k])
+      .map(([k,v])=>({
+        id:k,
+        name:String(v.name),
+        wins:Number(v.wins)||0,
+        championships:Number(v.championships)||0
+      }));
+
+    if(statusEl)statusEl.textContent=`🟢 متصل مباشرة · عدد اللاعبين: ${cloudPlayers.length}`;
+    return cloudPlayers;
+  }catch(e){
+    if(statusEl)statusEl.textContent='⚠️ تعذر الاتصال بالإنترنت، يتم عرض بياناتك المحلية';
+    return cloudPlayers;
+  }
+}
+
+async function banAndDeleteCloudPlayer(playerObj){
+  if(!playerObj||!playerObj.id)return;
+  try{
+    await Promise.all([
+      fetch(`${FB_URL}/fazah_banned/${playerObj.id}.json`,{
+        method:'PUT',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({name:playerObj.name,bannedAt:Date.now()})
+      }),
+      fetch(`${FB_URL}/fazah_players/${playerObj.id}.json`,{
+        method:'DELETE'
+      })
+    ]);
+    if(save.playerId===playerObj.id){
+      save.name='';
+      save.wins=0;
+      save.championships=0;
+      save.playerId='';
+      localStorage.setItem(SAVE_KEY,JSON.stringify(save));
+    }
+  }catch(e){
+    alert('حدث خطأ أثناء الاتصال بالسحابة، تأكد من الإنترنت.');
+  }
+}
+
+function persist(syncCloud=true){
   localStorage.setItem(SAVE_KEY,JSON.stringify(save));
   $('topWins').textContent=save.wins;
   $('topChamps').textContent=save.championships;
@@ -400,83 +488,10 @@ function persist(){
   $('hubCoins').textContent=save.coins;
   $('selCoins').textContent=save.coins;
   $('shopCoins').textContent=save.coins;
-  $('lbMyWins').textContent=save.wins;
-  $('lbMyChamps').textContent=save.championships;
-}
-
-function encodeShare(obj){
-  return btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
-}
-function decodeShare(str){
-  return JSON.parse(decodeURIComponent(escape(atob(str))));
-}
-
-function isBanned(name){
-  return save.bannedNames.some(b=>normName(b)===normName(name));
-}
-
-function banPlayerPermanently(name){
-  if(!name)return;
-  if(!isBanned(name))save.bannedNames.push(name);
-  save.friends=save.friends.filter(f=>normName(f.name)!==normName(name));
-  // إذا كان الأدمن يحذف نفسه بالخطأ يصفر اسمه وبياناته
-  if(normName(save.name)===normName(name)){
-    save.name='';
-    save.wins=0;
-    save.championships=0;
+  if(syncCloud&&save.name&&save.name.trim()){
+    syncMyScoreToCloud();
   }
-  persist();
 }
-
-function upsertFriend(data){
-  if(!data||!data.name)return false;
-
-  // 1. مزامنة قائمة المحذوفين نهائياً من رابط الأدمن إلى جوال أي لاعب يفتح الرابط!
-  if(Array.isArray(data.ban)){
-    data.ban.forEach(bn=>{
-      if(bn&&!isBanned(bn))save.bannedNames.push(bn);
-      save.friends=save.friends.filter(f=>normName(f.name)!==normName(bn));
-      // إذا كان اللاعب نفسه محذوفاً من الأدمن، يتم تصفير اسمه ونتائجه فوراً
-      if(save.name&&normName(save.name)===normName(bn)){
-        save.name='';
-        save.wins=0;
-        save.championships=0;
-      }
-    });
-  }
-
-  // 2. إذا كان صاحب الرابط محذوفاً نهائياً لا تتم إضافته أبداً
-  if(BOT_NAMES.includes(data.name)||isBanned(data.name)){
-    persist();
-    return false;
-  }
-
-  if(save.name&&normName(data.name)===normName(save.name))return false;
-
-  const idx=save.friends.findIndex(f=>normName(f.name)===normName(data.name));
-  const entry={name:data.name,wins:Number(data.wins)||0,championships:Number(data.championships)||0};
-  if(idx>=0)save.friends[idx]=entry;
-  else save.friends.push(entry);
-  persist();
-  return true;
-}
-
-(function checkUrlImport(){
-  try{
-    const params=new URLSearchParams(location.search);
-    const p=params.get('p');
-    if(p){
-      const data=decodeShare(p);
-      const added=upsertFriend(data);
-      history.replaceState(null,'',location.pathname);
-      if(added){
-        setTimeout(()=>alert(`تمت إضافة/تحديث (${data.name}) في المتصدرين!\nالانتصارات: ${data.wins} | البطولات: ${data.championships}`),350);
-      }else if(Array.isArray(data.ban)&&data.ban.length){
-        setTimeout(()=>alert('تم تحديث قائمة المتصدرين وحذف الأسماء المستبعدة!'),350);
-      }
-    }
-  }catch(e){}
-})();
 
 // ================= الأماكن السبعة =================
 const STAGES={
@@ -783,7 +798,7 @@ const screens=['startScreen','hubScreen','selectScreen','shopScreen','lbScreen',
 function showScreen(id){
   screens.forEach(s=>$(s).hidden=(s!==id));
   if(id!=='gameScreen')applyStageTheme('ring');
-  persist();
+  persist(false);
 }
 
 function updateHubInfo(){
@@ -794,7 +809,7 @@ function updateHubInfo(){
 }
 
 $('playerNameInput').value=save.name;
-persist();
+persist(true);
 
 if(save.name&&save.name.trim().length>0){
   updateHubInfo();
@@ -803,57 +818,66 @@ if(save.name&&save.name.trim().length>0){
   showScreen('startScreen');
 }
 
-$('enterHubBtn').onclick=()=>{
+$('enterHubBtn').onclick=async()=>{
   const n=$('playerNameInput').value.trim();
   if(!n){$('playerNameInput').focus();return}
-  if(isBanned(n)){
-    alert('هذا الاسم محظور من قائمة المتصدرين! اختر اسماً آخر.');
-    return;
-  }
-  save.name=n;persist();
+  const key=getPlayerKey(n);
+  try{
+    const banRes=await fetch(`${FB_URL}/fazah_banned/${key}.json`);
+    const isBanned=await banRes.json();
+    if(isBanned){
+      alert('هذا الاسم محظور نهائياً من الأدمن! اكتب اسماً آخر.');
+      return;
+    }
+  }catch(e){}
+
+  save.name=n;
+  save.playerId=key;
+  persist(true);
   updateHubInfo();
   showScreen('hubScreen');
 };
+
 $('backToStartBtn').onclick=()=>{
   $('playerNameInput').value=save.name;
   showScreen('startScreen');
 };
 
-// ================= لوحة الأدمن + الحذف النهائي للأشخاص =================
-function renderAdminPlayersList(){
+// ================= لوحة الأدمن + الحذف السحابي النهائي =================
+async function renderAdminPlayersList(){
   const box=$('adminPlayersList');
   if(!box)return;
+  box.innerHTML='<div style="text-align:center;color:var(--muted);font-size:.78rem;padding:10px">جاري جلب اللاعبين من السحابة...</div>';
+
+  await syncMyScoreToCloud();
+  const list=await fetchCloudLeaderboard();
   box.innerHTML='';
 
-  const items=[];
-  if(save.name&&save.name.trim()){
-    items.push({name:save.name,wins:save.wins,championships:save.championships,isMe:true});
-  }
-  save.friends.forEach(f=>{
-    items.push({name:f.name,wins:f.wins||0,championships:f.championships||0,isMe:false});
-  });
-
-  if(items.length===0){
-    box.innerHTML='<div style="text-align:center;color:var(--muted);font-size:.78rem;padding:10px">لا يوجد لاعبون في القائمة حالياً</div>';
+  if(list.length===0){
+    box.innerHTML='<div style="text-align:center;color:var(--muted);font-size:.78rem;padding:10px">لا يوجد لاعبون في السحابة حالياً</div>';
     return;
   }
 
-  items.forEach(p=>{
+  list.sort((a,b)=>(b.championships-a.championships)||(b.wins-a.wins));
+  list.forEach(p=>{
+    const isMe=save.playerId&&p.id===save.playerId;
     const row=document.createElement('div');
     row.className='adm-item';
     row.innerHTML=`
       <div>
-        <b>${p.name} ${p.isMe?'(أنت)':''}</b>
+        <b>${p.name} ${isMe?'(أنت)':''}</b>
         <div style="font-size:.7rem;color:var(--muted)">🏆 ${p.wins} · 👑 ${p.championships}</div>
       </div>
     `;
     const btn=document.createElement('button');
     btn.className='del-btn';
     btn.textContent='🗑️ حذف نهائي';
-    btn.onclick=()=>{
-      if(confirm(`هل أنت متأكد من حذف (${p.name}) نهائياً؟ لن يظهر في المتصدرين ولا عند أي لاعب يفتح رابطك!`)){
-        banPlayerPermanently(p.name);
-        renderAdminPlayersList();
+    btn.onclick=async()=>{
+      if(confirm(`هل أنت متأكد من حذف (${p.name}) نهائياً من قاعدة البيانات؟ سيختفي عند كل الجوالات ولا يرجع أبداً!`)){
+        btn.disabled=true;
+        btn.textContent='جاري الحذف...';
+        await banAndDeleteCloudPlayer(p);
+        await renderAdminPlayersList();
         if(!$('lbScreen').hidden)renderLeaderboard();
         if(!save.name){
           $('adminModal').hidden=true;
@@ -884,26 +908,24 @@ $('unlockAdminBtn').onclick=()=>{
     alert('الرمز غير صحيح!');
   }
 };
-$('admAddCoins').onclick=()=>{save.coins+=2000;persist();alert('تمت إضافة 2000 عملة!')};
-$('admAddWins').onclick=()=>{save.wins+=10;persist();renderAdminPlayersList();alert('تمت إضافة 10 انتصارات!')};
-$('admAddChamps').onclick=()=>{save.championships+=1;persist();renderAdminPlayersList();alert('تمت إضافة +1 بطولة!')};
+$('admAddCoins').onclick=()=>{save.coins+=2000;persist(false);alert('تمت إضافة 2000 عملة!')};
+$('admAddWins').onclick=async()=>{save.wins+=10;persist(true);await renderAdminPlayersList();alert('تمت إضافة 10 انتصارات وتحديث السحابة!')};
+$('admAddChamps').onclick=async()=>{save.championships+=1;persist(true);await renderAdminPlayersList();alert('تمت إضافة +1 بطولة وتحديث السحابة!')};
 $('admUnlockAll').onclick=()=>{
   save.ownedOutfits=Object.keys(OUTFITS);
   save.ownedWeapons=Object.keys(WEAPONS);
-  persist();alert('تم فتح جميع الملابس (10) والأسلحة والدروع (10) مجاناً!');
+  persist(false);alert('تم فتح جميع الملابس (10) والأسلحة والدروع (10) مجاناً!');
 };
-$('admClearAllFriends').onclick=()=>{
-  if(save.friends.length===0){alert('القائمة فارغة أصلاً!');return}
-  if(confirm('هل تريد حذف جميع اللاعبين المضافين نهائياً؟')){
-    save.friends.forEach(f=>{
-      if(f&&f.name&&!isBanned(f.name))save.bannedNames.push(f.name);
-    });
-    save.friends=[];
-    persist();
-    renderAdminPlayersList();
+$('admClearAllCloud').onclick=async()=>{
+  if(!confirm('تحذير: هل تريد مسح جميع المتصدرين من السحابة نهائياً؟'))return;
+  try{
+    for(const p of cloudPlayers){
+      await banAndDeleteCloudPlayer(p);
+    }
+    await renderAdminPlayersList();
     if(!$('lbScreen').hidden)renderLeaderboard();
-    alert('تم حذف الجميع نهائياً!');
-  }
+    alert('تم مسح الجميع من قاعدة البيانات نهائياً!');
+  }catch(e){}
 };
 
 let gameMode='quick',difficulty='easy',tourneyStage=0,activeStage='ring';
@@ -918,7 +940,7 @@ function renderStages(){
     card.innerHTML=`<div class="st-ico">${st.icon}</div><b>${st.name}</b>`;
     card.onclick=()=>{
       save.stage=k;
-      persist();
+      persist(false);
       renderStages();
     };
     box.append(card);
@@ -939,7 +961,7 @@ function renderRosters(){
       card.append(cvs,b,sp);
       card.onclick=()=>{
         if(isEnemy)save.enemy=k;else save.hero=k;
-        persist();renderRosters();
+        persist(false);renderRosters();
       };
       box.append(card);
     });
@@ -1007,7 +1029,7 @@ function renderShop(){
         owned.push(k);
         if(shopTab==='outfits')save.outfit=k;else save.weapon=k;
       }
-      persist();renderShop();
+      persist(false);renderShop();
     };
     card.append(btn);
     box.append(card);
@@ -1018,79 +1040,43 @@ $('shopBackBtn').onclick=()=>{updateHubInfo();showScreen('hubScreen')};
 $('tabOutfits').onclick=()=>{shopTab='outfits';$('tabOutfits').classList.add('active');$('tabWeapons').classList.remove('active');renderShop()};
 $('tabWeapons').onclick=()=>{shopTab='weapons';$('tabWeapons').classList.add('active');$('tabOutfits').classList.remove('active');renderShop()};
 
-// ================= المتصدرين (لاعبين حقيقيين فقط بدون أي بوتات) =================
-function renderLeaderboard(){
-  const list=$('lbList');list.innerHTML='';
-  const all=[];
-  if(save.name&&save.name.trim()){
-    all.push({name:save.name+' (أنت)',wins:save.wins,championships:save.championships,me:true});
-  }
-  save.friends.forEach(f=>{
-    all.push({name:f.name,wins:f.wins||0,championships:f.championships||0,me:false});
-  });
+// ================= المتصدرين السحابيين المباشرين =================
+async function renderLeaderboard(){
+  const list=$('lbList');
+  list.innerHTML='<div style="text-align:center;color:var(--muted);padding:24px;font-size:.86rem">⏳ جاري تحميل قائمة المتصدرين...</div>';
 
-  if(all.length===0){
-    list.innerHTML='<div style="text-align:center;color:var(--muted);padding:20px;font-size:.85rem">لا يوجد متصدرون بعد! العب واجمع انتصارات وشارك رابطك مع أخوياك.</div>';
+  await syncMyScoreToCloud();
+  const players=await fetchCloudLeaderboard();
+
+  list.innerHTML='';
+  if(players.length===0){
+    list.innerHTML='<div style="text-align:center;color:var(--muted);padding:20px;font-size:.85rem">لا يوجد متصدرون بعد! العب واجمع انتصارات عشان تتصدر القائمة.</div>';
     return;
   }
 
-  all.sort((a,b)=>(b.championships-a.championships)||(b.wins-a.wins));
-  all.forEach((p,idx)=>{
+  players.sort((a,b)=>(b.championships-a.championships)||(b.wins-a.wins));
+  players.forEach((p,idx)=>{
+    const isMe=save.playerId&&p.id===save.playerId;
     const row=document.createElement('div');
-    row.className='lb-row'+(p.me?' me':'');
+    row.className='lb-row'+(isMe?' me':'');
     const medal=idx===0?'🥇':idx===1?'🥈':idx===2?'🥉':`#${idx+1}`;
     row.innerHTML=`
-      <div><b>${medal} ${p.name}</b></div>
+      <div><b>${medal} ${p.name}${isMe?' (أنت)':''}</b></div>
       <div><span class="stat-badge" style="color:#fbbf24">🏆 ${p.wins}</span></div>
       <div><span class="stat-badge" style="color:#4ade80">👑 ${p.championships}</span></div>
     `;
     list.append(row);
   });
 }
-$('openLbBtn').onclick=()=>{renderLeaderboard();showScreen('lbScreen')};
+$('openLbBtn').onclick=()=>{showScreen('lbScreen');renderLeaderboard()};
+$('refreshLbBtn').onclick=()=>renderLeaderboard();
 $('lbBackBtn').onclick=()=>{updateHubInfo();showScreen('hubScreen')};
 
-$('copyLinkBtn').onclick=()=>{
-  const payload=encodeShare({
-    name:save.name,
-    wins:save.wins,
-    championships:save.championships,
-    ban:save.bannedNames
-  });
-  const baseUrl=location.href.split('?')[0];
-  const shareUrl=`${baseUrl}?p=${payload}`;
-  const msg=`تحداني في لعبة فزعة! 🔥\nاللاعب: ${save.name}\n🏆 الانتصارات: ${save.wins}\n👑 البطولات: ${save.championships}\nافتح الرابط عشان أطلع عندك في المتصدرين:\n${shareUrl}`;
+$('copyGameUrlBtn').onclick=()=>{
+  const gameUrl=location.href.split('?')[0];
+  const msg=`ادخل لعبة فزعة وتحدانا في المتصدرين! 🔥🥊\n${gameUrl}`;
   if(navigator.clipboard)navigator.clipboard.writeText(msg);
-  alert('تم نسخ رابط انتصاراتك وبطولاتك! أرسله لخويك في الواتس، وأي واحد يفتح الرابط بينضاف عنده اسمك ونتائجك فوراً.');
-};
-
-$('addFriendBtn').onclick=()=>{
-  const raw=$('friendLinkInput').value.trim();
-  if(!raw)return;
-  try{
-    let token='';
-    if(raw.includes('?p=')){
-      token=raw.split('?p=')[1].split(/[\s&]/)[0];
-    }else if(raw.startsWith('FAZAH:')){
-      token=raw.slice(6);
-    }else{
-      token=raw;
-    }
-    const data=decodeShare(token);
-    if(!data.name)throw 0;
-    if(save.name&&normName(data.name)===normName(save.name)){alert('هذا رابطك أنت!');return}
-    if(isBanned(data.name)||BOT_NAMES.includes(data.name)){
-      alert('هذا اللاعب محذوف نهائياً من قائمة المتصدرين ولا يمكن إضافته!');
-      $('friendLinkInput').value='';
-      return;
-    }
-    upsertFriend(data);
-    $('friendLinkInput').value='';
-    renderLeaderboard();
-    alert(`تمت إضافة/تحديث (${data.name}) في المتصدرين!\n🏆 الانتصارات: ${data.wins||0}\n👑 البطولات: ${data.championships||0}`);
-  }catch(e){
-    alert('الرابط غير صالح! تأكد إنك نسخت رابط خويك كامل.');
-  }
+  alert('تم نسخ رابط اللعبة! أرسله لأخوياك وأي واحد يلعب ويفوز يطلع اسمه في المتصدرين تلقائياً.');
 };
 
 // ================= محرك الحلبة =================
@@ -1271,7 +1257,7 @@ function hitTarget(tgt,att,dmg,kx,ky,heavy){
         save.championships++;
         save.coins+=350;
       }
-      persist();
+      persist(true);
     }
   }
 }
